@@ -2,6 +2,7 @@ package app.moviebase.trakt.api
 
 import app.moviebase.trakt.core.mockHttpClient
 import com.google.common.truth.Truth.assertThat
+import kotlin.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 
@@ -10,6 +11,8 @@ class TraktCalendarsApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "calendars/my/media/2026-12-01/7" to "recorded/calendar_media.json",
+                    "calendars/all/media/2026-12-01/7" to "recorded/calendar_media.json",
                     "calendars/my/shows" to "calendars/shows.json",
                     "calendars/my/shows/2024-01-15/7" to "calendars/shows.json",
                     "calendars/my/movies" to "calendars/movies.json",
@@ -124,5 +127,19 @@ class TraktCalendarsApiTest {
             assertThat(mine).hasSize(2)
             assertThat(all.first().movie?.title).isEqualTo("Elf")
             assertThat(all.first().released).isEqualTo("2026-12-01")
+        }
+
+    @Test
+    fun `it can fetch the calendars that mix movies and shows`() =
+        runTest {
+            val mine = classToTest.getMyMedia(startDate = "2026-12-01", days = 7)
+            val (show, movie) = classToTest.getAllMedia(startDate = "2026-12-01", days = 7)
+
+            assertThat(mine).hasSize(2)
+            assertThat(show.show?.title).isEqualTo("Trinity")
+            assertThat(show.episode?.number).isEqualTo(1)
+            assertThat(show.firstAired).isEqualTo(Instant.parse("2026-12-01T00:00:00Z"))
+            assertThat(movie.movie).isNotNull()
+            assertThat(movie.episode).isNull()
         }
 }

@@ -1,0 +1,69 @@
+[
+  {
+    "score": 578730123365189800,
+    "type": "list",
+    "list": {
+      "name": "Marvel: The Ultimate Release Order (MCU, Multiverse & Legacy)",
+      "description": "The complete and ultimate Marvel watchlist in strict chronological release order (1998–2028). Featuring the entire MCU (Earth-616), Fox X-Men, Sony's Spider-Verse, The Defenders Saga, Marvel One-Shots, and upcoming Phase 6/Mutant era projects.",
+      "privacy": "public",
+      "share_link": "",
+      "type": "personal",
+      "display_numbers": false,
+      "allow_comments": true,
+      "sort_by": "rank",
+      "sort_how": "asc",
+      "created_at": "2026-08-16T19:41:06.000Z",
+      "updated_at": "2026-10-20T07:20:31.000Z",
+      "item_count": 128,
+      "total_runtime": 30212,
+      "comment_count": 0,
+      "likes": 401,
+      "ids": {
+        "slug": "marvel-the-ultimate-release-order-mcu-multiverse-legacy",
+        "trakt": 36909266
+      },
+      "images": {
+        "posters": [
+          "media.trakt.tv/movies/438/medium/poster.webp",
+          "media.trakt.tv/movies/439/medium/poster.webp",
+          "media.trakt.tv/movies/440/medium/poster.webp",
+          "media.trakt.tv/movies/866/medium/poster.webp",
+          "media.trakt.tv/movies/1155/medium/poster.webp",
+          "media.trakt.tv/movies/1157/medium/poster.webp",
+          "media.trakt.tv/movies/1170/medium/poster.webp",
+          "media.trakt.tv/movies/1302/medium/poster.webp",
+          "media.trakt.tv/movies/1343/medium/poster.webp",
+          "media.trakt.tv/movies/1430/medium/poster.webp"
+        ]
+      },
+      "user": {
+        "ids": {
+          "slug": "member1",
+          "trakt": 1001
+        },
+        "images": {
+          "avatar": {
+            "full": "https://media.trakt.tv/images/placeholders/full/avatar.png"
+          }
+        },
+        "username": "member1",
+        "private": false,
+        "deleted": false,
+        "joined_at": "2026-08-16T18:45:29.000Z",
+        "location": null,
+        "about": null,
+        "name": "Member 1",
+        "gender": null,
+        "age": null,
+        "vip": false,
+        "vip_ep": false,
+        "vip_veteran_since": null,
+        "vip_veteran_years": null,
+        "vip_veteran_tier": null,
+        "vip_veteran_title": null,
+        "vip_cover_image": null,
+        "director": false
+      }
+    }
+  }
+]

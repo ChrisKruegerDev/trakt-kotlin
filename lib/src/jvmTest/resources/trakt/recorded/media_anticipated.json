@@ -1,0 +1,38 @@
+[
+  {
+    "list_count": 67303,
+    "show": {
+      "ids": {
+        "imdb": "tt13918446",
+        "plex": {
+          "guid": "643b6662257affc935deded7",
+          "slug": null
+        },
+        "slug": "harry-potter",
+        "tmdb": 224377,
+        "tvdb": 433637,
+        "trakt": 204167
+      },
+      "year": 2026,
+      "title": "Harry Potter",
+      "aired_episodes": 0
+    }
+  },
+  {
+    "list_count": 46674,
+    "movie": {
+      "ids": {
+        "imdb": "tt16360004",
+        "plex": {
+          "guid": "61b7468e1ce168bf98de89dd",
+          "slug": "spider-man-beyond-the-spider-verse"
+        },
+        "slug": "spider-man-beyond-the-spider-verse-2027",
+        "tmdb": 911916,
+        "trakt": 729942
+      },
+      "year": 2027,
+      "title": "Spider-Man: Beyond the Spider-Verse"
+    }
+  }
+]

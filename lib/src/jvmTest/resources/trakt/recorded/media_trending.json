@@ -1,0 +1,38 @@
+[
+  {
+    "watchers": 6247,
+    "show": {
+      "ids": {
+        "imdb": "tt33043892",
+        "plex": {
+          "guid": "66aaeee739a7f8cce575083a",
+          "slug": "dexter-resurrection-1"
+        },
+        "slug": "dexter-resurrection",
+        "tmdb": 259909,
+        "tvdb": 452595,
+        "trakt": 249647
+      },
+      "year": 2025,
+      "title": "Dexter: Resurrection",
+      "aired_episodes": 18
+    }
+  },
+  {
+    "watchers": 3002,
+    "movie": {
+      "ids": {
+        "imdb": "tt21357150",
+        "plex": {
+          "guid": "62deb8bf9576053a6b5c5ee7",
+          "slug": "avengers-doomsday"
+        },
+        "slug": "avengers-doomsday-2026",
+        "tmdb": 1003596,
+        "trakt": 806490
+      },
+      "year": 2026,
+      "title": "Avengers: Doomsday"
+    }
+  }
+]

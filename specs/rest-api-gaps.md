@@ -49,6 +49,7 @@ None — a client library; the reader of the result is app code, not a user on a
 - The 33 operations Trakt limits to official apps: watchnow, awards, year and month in review,
   social activity, avatar and cover upload, syncs, younify. Live answer: 403 or
   `official_app_required`.
+- `media/popular`: its items don't say whether they are a movie or a show.
 - Smart lists: no public one was found to check the models against.
 - `up_next_nitro` (same shape as `up_next`), recent searches, `PUT /users/settings`, JustWatch
   refresh, `team`, and reports other than for comments.
@@ -58,7 +59,7 @@ None — a client library; the reader of the result is app code, not a user on a
 
 - [x] **S1** Fix the streaming calendar and favorites paths (R1)
 - [x] **S2** Title extras: videos, sentiments, favorited, updated ids, chart periods, season info (R2)
-- [ ] **S3** People and list search, exact search, `TraktMediaApi`, media calendars (R3)
+- [x] **S3** People and list search, exact search, `TraktMediaApi`, media calendars (R3)
 - [ ] **S4** People updates and show episodes (R4)
 - [ ] **S5** Likes, reactions and comment reports (R5)
 - [ ] **S6** Progress across shows, collection progress, reset (R6)

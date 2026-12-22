@@ -1,0 +1,20 @@
+[
+  {
+    "score": 0.91,
+    "released": "2027-07-02",
+    "movie": {
+      "ids": {
+        "imdb": "tt16360004",
+        "plex": {
+          "guid": "61b7468e1ce168bf98de89dd",
+          "slug": "spider-man-beyond-the-spider-verse"
+        },
+        "slug": "spider-man-beyond-the-spider-verse-2027",
+        "tmdb": 911916,
+        "trakt": 729942
+      },
+      "year": 2027,
+      "title": "Spider-Man: Beyond the Spider-Verse"
+    }
+  }
+]

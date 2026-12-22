@@ -11,6 +11,7 @@ import app.moviebase.trakt.api.TraktEpisodesApi
 import app.moviebase.trakt.api.TraktGenresApi
 import app.moviebase.trakt.api.TraktLanguagesApi
 import app.moviebase.trakt.api.TraktListsApi
+import app.moviebase.trakt.api.TraktMediaApi
 import app.moviebase.trakt.api.TraktMoviesApi
 import app.moviebase.trakt.api.TraktNetworksApi
 import app.moviebase.trakt.api.TraktPeopleApi
@@ -74,6 +75,7 @@ class Trakt internal constructor(
     val calendars by buildApi(::TraktCalendarsApi)
     val scrobble by buildApi(::TraktScrobbleApi)
     val lists by buildApi(::TraktListsApi)
+    val media by buildApi(::TraktMediaApi)
 
     private inline fun <T> buildApi(crossinline builder: (HttpClient) -> T) =
         lazy {

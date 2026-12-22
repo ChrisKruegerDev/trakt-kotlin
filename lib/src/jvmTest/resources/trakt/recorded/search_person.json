@@ -1,0 +1,43 @@
+[
+  {
+    "score": 578730123365189800,
+    "type": "person",
+    "person": {
+      "ids": {
+        "imdb": "nm0186505",
+        "slug": "bryan-cranston",
+        "tmdb": 17419,
+        "trakt": 297737
+      },
+      "name": "Bryan Cranston",
+      "death": null,
+      "gender": "male",
+      "height": 179.07000732421875,
+      "images": {
+        "fanart": [
+          "media.trakt.tv/people/297737/medium/fanart.webp"
+        ],
+        "headshot": [
+          "media.trakt.tv/people/297737/medium/headshot.webp"
+        ]
+      },
+      "summary": "American actor Bryan Cranston is best known for his roles in Breaking Bad and Malcolm in the Middle. He has received numerous awards for his work in both comedic and dramatic performances.",
+      "birthday": "1956-03-07",
+      "homepage": null,
+      "biography": "Bryan Cranston is an American actor recognized for his work in both comedic and dramatic roles across stage and screen. He first gained prominence as Hal in the sitcom Malcolm in the Middle, earning Emmy nominations. Cranston achieved international stardom for his role as Walter White in the acclaimed crime drama series Breaking Bad, winning multiple Emmy Awards for his performance. His career also includes significant stage work, earning him Tony Awards, and notable film appearances in titles such as Saving Private Ryan, Drive, and Godzilla.",
+      "birthplace": "Hollywood, Los Angeles, California, USA",
+      "social_ids": {
+        "tiktok": "bryancranstonofficial",
+        "twitter": "BryanCranston",
+        "youtube": null,
+        "facebook": "thebryancranston",
+        "wikidata": "Q23547",
+        "instagram": "bryancranston",
+        "wikipedia": "Bryan_Cranston",
+        "wikipedia_language": "en"
+      },
+      "updated_at": "2026-12-08T10:10:28.000Z",
+      "known_for_department": "acting"
+    }
+  }
+]

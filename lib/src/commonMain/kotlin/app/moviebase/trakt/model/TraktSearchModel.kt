@@ -22,6 +22,18 @@ data class TraktSearchResult(
             }
 }
 
+@Serializable
+data class TraktPersonSearchResult(
+    @SerialName("score") val score: Double? = null,
+    @SerialName("person") val person: TraktPerson,
+)
+
+@Serializable
+data class TraktListSearchResult(
+    @SerialName("score") val score: Double? = null,
+    @SerialName("list") val list: TraktList,
+)
+
 enum class TraktIdType(
     val value: String,
 ) {

@@ -1,0 +1,20 @@
+[
+  {
+    "score": 1,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt1104001",
+        "plex": {
+          "guid": "5d77684561141d001fb17810",
+          "slug": "tron-legacy"
+        },
+        "slug": "tron-legacy-2010",
+        "tmdb": 20526,
+        "trakt": 12601
+      },
+      "title": "TRON: Legacy",
+      "year": 2010
+    }
+  }
+]

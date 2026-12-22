@@ -7,7 +7,9 @@ import app.moviebase.trakt.core.parameterLimit
 import app.moviebase.trakt.core.parameterPage
 import app.moviebase.trakt.core.parameters
 import app.moviebase.trakt.model.TraktIdType
+import app.moviebase.trakt.model.TraktListSearchResult
 import app.moviebase.trakt.model.TraktMediaType
+import app.moviebase.trakt.model.TraktPersonSearchResult
 import app.moviebase.trakt.model.TraktSearchQuery
 import app.moviebase.trakt.model.TraktSearchResult
 import app.moviebase.trakt.model.TraktSearchType
@@ -24,7 +26,9 @@ class TraktSearchApi(
      * Lookup items by their Trakt, IMDB, TMDB, TVDB, or TVRage ID.
      * URL example: /search/tmdb/:id?type=movie
      *
-     * @see [Search - ID Lookup](https://trakt.docs.apiary.io/#reference/search/id-lookup)
+     * Movies, shows and episodes only: people come from [searchPersonIdLookup].
+     *
+     * @see [Search - ID Lookup](https://developer.trakt.tv/)
      */
     suspend fun searchIdLookup(
         idType: TraktIdType,
@@ -52,6 +56,39 @@ class TraktSearchApi(
     suspend fun searchTextQueryMovie(searchQuery: TraktSearchQuery) = searchTextQuery(TraktMediaType.MOVIE, searchQuery)
 
     suspend fun searchTextQueryShow(searchQuery: TraktSearchQuery) = searchTextQuery(TraktMediaType.SHOW, searchQuery)
+
+    /**
+     * Titles whose name matches [title] exactly. Only [TraktMediaType.MOVIE] and [TraktMediaType.SHOW] are supported.
+     */
+    suspend fun searchExact(
+        mediaType: TraktMediaType,
+        title: String,
+        extended: TraktExtended? = null,
+    ): List<TraktSearchResult> = client.get {
+        endPointSearch(mediaType.value, "exact")
+        parameter("query", title)
+        extended?.let { parameterExtended(it) }
+    }.body()
+
+    suspend fun searchPeople(searchQuery: TraktSearchQuery): List<TraktPersonSearchResult> = client.get {
+        endPointSearch(TraktSearchType.PERSON.value)
+        parameters(searchQuery.parameters)
+    }.body()
+
+    suspend fun searchLists(searchQuery: TraktSearchQuery): List<TraktListSearchResult> = client.get {
+        endPointSearch(TraktSearchType.LIST.value)
+        parameters(searchQuery.parameters)
+    }.body()
+
+    suspend fun searchPersonIdLookup(
+        idType: TraktIdType,
+        id: String,
+        extended: TraktExtended? = null,
+    ): List<TraktPersonSearchResult> = client.get {
+        endPointSearch(idType.value, id)
+        parameter("type", TraktSearchType.PERSON.value)
+        extended?.let { parameterExtended(it) }
+    }.body()
 
     private fun HttpRequestBuilder.endPointSearch(vararg paths: String) {
         endPoint("search", *paths)

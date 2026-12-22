@@ -1,0 +1,15 @@
+[
+  {
+    "type": "person",
+    "score": 100,
+    "person": {
+      "ids": {
+        "imdb": "nm0186505",
+        "slug": "bryan-cranston",
+        "tmdb": 17419,
+        "trakt": 297737
+      },
+      "name": "Bryan Cranston"
+    }
+  }
+]

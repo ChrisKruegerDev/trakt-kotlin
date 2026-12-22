@@ -3,6 +3,7 @@ package app.moviebase.trakt.api
 import app.moviebase.trakt.TraktExtended
 import app.moviebase.trakt.core.endPoint
 import app.moviebase.trakt.core.parameterExtended
+import app.moviebase.trakt.model.TraktCalendarMedia
 import app.moviebase.trakt.model.TraktCalendarMovie
 import app.moviebase.trakt.model.TraktCalendarShow
 import io.ktor.client.HttpClient
@@ -79,6 +80,15 @@ class TraktCalendarsApi(
         extended?.let { parameterExtended(it) }
     }.body()
 
+    suspend fun getMyMedia(
+        startDate: String? = null,
+        days: Int? = null,
+        extended: TraktExtended? = null,
+    ): List<TraktCalendarMedia> = client.get {
+        endPointMyCalendar("media", startDate, days)
+        extended?.let { parameterExtended(it) }
+    }.body()
+
     // Public endpoints - All Calendar
 
     suspend fun getAllShows(
@@ -141,6 +151,15 @@ class TraktCalendarsApi(
         extended: TraktExtended? = null,
     ): List<TraktCalendarMovie> = client.get {
         endPointAllCalendar("streaming", startDate, days)
+        extended?.let { parameterExtended(it) }
+    }.body()
+
+    suspend fun getAllMedia(
+        startDate: String? = null,
+        days: Int? = null,
+        extended: TraktExtended? = null,
+    ): List<TraktCalendarMedia> = client.get {
+        endPointAllCalendar("media", startDate, days)
         extended?.let { parameterExtended(it) }
     }.body()
 
