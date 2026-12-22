@@ -75,7 +75,7 @@ class TraktCalendarsApi(
         days: Int? = null,
         extended: TraktExtended? = null,
     ): List<TraktCalendarMovie> = client.get {
-        endPointMyCalendar("movies", "streaming", startDate, days)
+        endPointMyCalendar("streaming", startDate, days)
         extended?.let { parameterExtended(it) }
     }.body()
 
@@ -140,7 +140,7 @@ class TraktCalendarsApi(
         days: Int? = null,
         extended: TraktExtended? = null,
     ): List<TraktCalendarMovie> = client.get {
-        endPointAllCalendar("movies", "streaming", startDate, days)
+        endPointAllCalendar("streaming", startDate, days)
         extended?.let { parameterExtended(it) }
     }.body()
 

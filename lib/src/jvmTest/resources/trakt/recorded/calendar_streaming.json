@@ -1,0 +1,36 @@
+[
+  {
+    "movie": {
+      "ids": {
+        "imdb": "tt0319343",
+        "plex": {
+          "guid": "5d776835f59e580021898b76",
+          "slug": "elf"
+        },
+        "slug": "elf-2003",
+        "tmdb": 10719,
+        "trakt": 5887
+      },
+      "year": 2003,
+      "title": "Elf"
+    },
+    "released": "2026-12-01"
+  },
+  {
+    "movie": {
+      "ids": {
+        "imdb": "tt0119698",
+        "plex": {
+          "guid": "5d7768246f4521001ea988b4",
+          "slug": "princess-mononoke"
+        },
+        "slug": "princess-mononoke-1997",
+        "tmdb": 128,
+        "trakt": 96
+      },
+      "year": 1997,
+      "title": "Princess Mononoke"
+    },
+    "released": "2026-12-01"
+  }
+]

@@ -13,6 +13,8 @@ class TraktCalendarsApiTest {
                     "calendars/my/shows" to "calendars/shows.json",
                     "calendars/my/shows/2024-01-15/7" to "calendars/shows.json",
                     "calendars/my/movies" to "calendars/movies.json",
+                    "calendars/my/streaming/2026-12-01/7" to "recorded/calendar_streaming.json",
+                    "calendars/all/streaming/2026-12-01/7" to "recorded/calendar_streaming.json",
                     "calendars/all/shows" to "calendars/shows.json",
                     "calendars/all/movies" to "calendars/movies.json",
                     "calendars/releases/hot" to "calendars/hot_releases.json",
@@ -111,5 +113,16 @@ class TraktCalendarsApiTest {
 
             assertThat(finales).hasSize(2)
             assertThat(finales.first().show?.ids?.tmdb).isEqualTo(125988)
+        }
+
+    @Test
+    fun `it can fetch the streaming calendars`() =
+        runTest {
+            val mine = classToTest.getMyStreaming(startDate = "2026-12-01", days = 7)
+            val all = classToTest.getAllStreaming(startDate = "2026-12-01", days = 7)
+
+            assertThat(mine).hasSize(2)
+            assertThat(all.first().movie?.title).isEqualTo("Elf")
+            assertThat(all.first().released).isEqualTo("2026-12-01")
         }
 }

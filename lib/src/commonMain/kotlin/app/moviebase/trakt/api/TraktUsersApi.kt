@@ -490,7 +490,7 @@ class TraktUsersApi(
      * Add items to a user's favorites.
      */
     suspend fun addFavorites(items: TraktSyncItems): TraktSyncResponse = client.post {
-        endPoint("users", "me", "favorites")
+        endPoint("sync", "favorites")
         contentType(ContentType.Application.Json)
         setBody(items)
     }.body()
@@ -499,7 +499,7 @@ class TraktUsersApi(
      * Remove items from a user's favorites.
      */
     suspend fun removeFavorites(items: TraktSyncItems): TraktSyncResponse = client.post {
-        endPoint("users", "me", "favorites", "remove")
+        endPoint("sync", "favorites", "remove")
         contentType(ContentType.Application.Json)
         setBody(items)
     }.body()

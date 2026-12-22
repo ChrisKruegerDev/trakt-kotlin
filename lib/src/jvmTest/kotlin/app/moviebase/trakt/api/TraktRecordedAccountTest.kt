@@ -292,4 +292,14 @@ class TraktRecordedAccountTest {
         val file = if (fixture == NO_CONTENT) NO_CONTENT else "recorded/account/$fixture"
         return call(mockHttpClient(mapOf(path to file)))
     }
+
+    @Test
+    fun `it changes favorites through the users api`() =
+        runTest {
+            val added = replay("sync/favorites", "favorites_add.json") { TraktUsersApi(it).addFavorites(items) }
+            val removed = replay("sync/favorites/remove", "favorites_remove.json") { TraktUsersApi(it).removeFavorites(items) }
+
+            assertThat(added.added).isNotNull()
+            assertThat(removed.deleted).isNotNull()
+        }
 }
