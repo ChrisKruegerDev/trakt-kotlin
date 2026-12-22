@@ -2,6 +2,7 @@ package app.moviebase.trakt.api
 
 import app.moviebase.trakt.TraktExtended
 import app.moviebase.trakt.core.mockHttpClient
+import app.moviebase.trakt.model.TraktPeriod
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -11,6 +12,13 @@ class TraktShowsApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "shows/favorited?page=1&limit=2" to "recorded/shows_favorited.json",
+                    "shows/played/all?page=1&limit=2" to "recorded/shows_played_all.json",
+                    "shows/watched/daily?page=1&limit=2" to "recorded/shows_played_all.json",
+                    "shows/collected/weekly?page=1&limit=2" to "recorded/shows_played_all.json",
+                    "shows/updates/id/2026-12-20?page=1&limit=5" to "recorded/shows_updated_ids.json",
+                    "shows/silo/videos" to "recorded/show_videos.json",
+                    "shows/silo/sentiments" to "recorded/show_sentiments.json",
                     "shows/vikings?extended=full" to "shows/show_summary_vikings.json",
                     "shows/the-expanse/aliases" to "shows/aliases.json",
                     "shows/the-expanse/certifications" to "shows/certifications.json",
@@ -125,5 +133,37 @@ class TraktShowsApiTest {
             assertThat(studios).isNotEmpty()
             val first = studios.first()
             assertThat(first.name).isEqualTo("Alcon Entertainment")
+        }
+
+    @Test
+    fun `it can fetch the favorited shows`() =
+        runTest {
+            val show = classToTest.getFavorited(page = 1, limit = 2).first()
+
+            assertThat(show.userCount).isEqualTo(160)
+            assertThat(show.show?.title).isEqualTo("Breaking Bad")
+        }
+
+    @Test
+    fun `it can fetch the show charts of a period`() =
+        runTest {
+            assertThat(classToTest.getPlayed(page = 1, limit = 2, period = TraktPeriod.ALL).first().watcherCount).isEqualTo(270240)
+            assertThat(classToTest.getWatched(page = 1, limit = 2, period = TraktPeriod.DAILY)).hasSize(2)
+            assertThat(classToTest.getCollected(page = 1, limit = 2, period = TraktPeriod.WEEKLY)).hasSize(2)
+        }
+
+    @Test
+    fun `it can fetch the ids of updated shows`() =
+        runTest {
+            val ids = classToTest.getUpdatedIds(startDate = "2026-12-20", limit = 5)
+
+            assertThat(ids.items).containsExactly(332267, 2705, 61033, 118833, 97022).inOrder()
+        }
+
+    @Test
+    fun `it can fetch show videos and sentiments`() =
+        runTest {
+            assertThat(classToTest.getVideos("silo").first().type).isEqualTo("featurette")
+            assertThat(classToTest.getSentiments("silo").bad).hasSize(2)
         }
 }

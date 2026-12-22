@@ -1,0 +1,49 @@
+{
+  "bad": [
+    {
+      "sentiment": "Weak plot and underdeveloped characters",
+      "comment_ids": [
+        2320,
+        136787,
+        437114,
+        837397,
+        869396
+      ]
+    },
+    {
+      "sentiment": "Style over substance",
+      "comment_ids": [
+        3366,
+        6283,
+        31758,
+        440878,
+        872493
+      ]
+    }
+  ],
+  "good": [
+    {
+      "sentiment": "Visually stunning with amazing soundtrack",
+      "comment_ids": [
+        5302,
+        34849,
+        226776,
+        236514,
+        463982,
+        827735
+      ]
+    },
+    {
+      "sentiment": "Enjoyable sequel that improves on the original",
+      "comment_ids": [
+        1890,
+        3177,
+        36281,
+        866370,
+        869922
+      ]
+    }
+  ],
+  "analyzed_at": "2025-10-28T20:00:50.000Z",
+  "comment_count": 78
+}

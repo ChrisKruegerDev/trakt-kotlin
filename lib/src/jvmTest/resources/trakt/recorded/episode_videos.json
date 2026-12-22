@@ -1,0 +1,24 @@
+[
+  {
+    "title": "\"Don't Say It\" Clip",
+    "country": "us",
+    "language": "en",
+    "official": true,
+    "published_at": "2023-05-09T22:29:46.000Z",
+    "site": "youtube",
+    "type": "clip",
+    "size": 1080,
+    "url": "https://youtube.com/watch?v=iTe58cEQw8U"
+  },
+  {
+    "title": "Freedom Day",
+    "country": "us",
+    "language": "en",
+    "official": true,
+    "published_at": "2023-05-05T14:59:47.000Z",
+    "site": "youtube",
+    "type": "clip",
+    "size": 1080,
+    "url": "https://youtube.com/watch?v=0MxTNOdTmUQ"
+  }
+]

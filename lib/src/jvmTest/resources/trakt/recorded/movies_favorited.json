@@ -1,0 +1,36 @@
+[
+  {
+    "user_count": 12649,
+    "movie": {
+      "ids": {
+        "imdb": "tt0816692",
+        "plex": {
+          "guid": "5d7769cefb0d55001f530acd",
+          "slug": "interstellar"
+        },
+        "slug": "interstellar-2014",
+        "tmdb": 157336,
+        "trakt": 102156
+      },
+      "year": 2014,
+      "title": "Interstellar"
+    }
+  },
+  {
+    "user_count": 10793,
+    "movie": {
+      "ids": {
+        "imdb": "tt12042730",
+        "plex": {
+          "guid": "5e91843e9bec79003fe50ffb",
+          "slug": "project-hail-mary"
+        },
+        "slug": "project-hail-mary-2026",
+        "tmdb": 687163,
+        "trakt": 531178
+      },
+      "year": 2026,
+      "title": "Project Hail Mary"
+    }
+  }
+]

@@ -13,10 +13,11 @@ import app.moviebase.trakt.model.TraktCredits
 import app.moviebase.trakt.model.TraktEpisode
 import app.moviebase.trakt.model.TraktList
 import app.moviebase.trakt.model.TraktRating
-import app.moviebase.trakt.model.TraktStats
 import app.moviebase.trakt.model.TraktSeason
+import app.moviebase.trakt.model.TraktStats
 import app.moviebase.trakt.model.TraktTranslation
 import app.moviebase.trakt.model.TraktUser
+import app.moviebase.trakt.model.TraktVideo
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
@@ -143,6 +144,25 @@ class TraktSeasonsApi(
         extended: TraktExtended? = null,
     ): List<TraktUser> = client.get {
         endPointSeasons(showId, seasonNumber, "watching")
+        extended?.let { parameterExtended(it) }
+    }.body()
+
+    suspend fun getVideos(
+        showId: String,
+        seasonNumber: Int,
+    ): List<TraktVideo> = client.get {
+        endPointSeasons(showId, seasonNumber, "videos")
+    }.body()
+
+    /**
+     * The season's own details. [getSeason] returns its episodes instead.
+     */
+    suspend fun getSeasonInfo(
+        showId: String,
+        seasonNumber: Int,
+        extended: TraktExtended? = null,
+    ): TraktSeason = client.get {
+        endPointSeasons(showId, seasonNumber, "info")
         extended?.let { parameterExtended(it) }
     }.body()
 

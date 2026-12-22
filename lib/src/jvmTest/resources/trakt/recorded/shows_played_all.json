@@ -1,0 +1,46 @@
+[
+  {
+    "watcher_count": 270240,
+    "play_count": 68365109,
+    "collected_count": 1000459,
+    "collector_count": 967977,
+    "show": {
+      "ids": {
+        "imdb": "tt0898266",
+        "plex": {
+          "guid": "5d9c086c02391c001f5891b3",
+          "slug": "the-big-bang-theory"
+        },
+        "slug": "the-big-bang-theory",
+        "tmdb": 1418,
+        "tvdb": 80379,
+        "trakt": 1409
+      },
+      "year": 2007,
+      "title": "The Big Bang Theory",
+      "aired_episodes": 279
+    }
+  },
+  {
+    "watcher_count": 114446,
+    "play_count": 67683634,
+    "collected_count": 313394,
+    "collector_count": 277687,
+    "show": {
+      "ids": {
+        "imdb": "tt0388629",
+        "plex": {
+          "guid": "5d9c084fec357c001f9ab4d8",
+          "slug": "one-piece"
+        },
+        "slug": "one-piece",
+        "tmdb": 37854,
+        "tvdb": 81797,
+        "trakt": 37696
+      },
+      "year": 1999,
+      "title": "One Piece",
+      "aired_episodes": 1180
+    }
+  }
+]

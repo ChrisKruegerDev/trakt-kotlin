@@ -103,6 +103,12 @@ data class TraktAnticipatedShow(
 )
 
 @Serializable
+data class TraktFavoritedShow(
+    @SerialName("user_count") val userCount: Int = 0,
+    @SerialName("show") val show: TraktShow? = null,
+)
+
+@Serializable
 data class TraktShowUpdate(
     @SerialName("updated_at") val updatedAt: Instant,
     @SerialName("show") val show: TraktShow,

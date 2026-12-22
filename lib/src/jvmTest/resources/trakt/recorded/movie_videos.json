@@ -1,0 +1,24 @@
+[
+  {
+    "title": "TV Spot #3",
+    "country": "us",
+    "language": "en",
+    "official": true,
+    "published_at": "2010-12-21T07:29:35.000Z",
+    "site": "youtube",
+    "type": "teaser",
+    "size": 360,
+    "url": "https://youtube.com/watch?v=BMXCAs7rzUU"
+  },
+  {
+    "title": "Official Extended Trailer",
+    "country": "us",
+    "language": "en",
+    "official": true,
+    "published_at": "2010-07-23T16:04:43.000Z",
+    "site": "youtube",
+    "type": "trailer",
+    "size": 1080,
+    "url": "https://youtube.com/watch?v=m9CTGwEZiPk"
+  }
+]

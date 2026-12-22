@@ -14,6 +14,7 @@ None — a client library; the reader of the result is app code, not a user on a
   `calendars/{target}/streaming`), and `addFavorites`/`removeFavorites` post to `users/me/favorites`,
   which the spec does not have (`sync/favorites` is the documented path).
 - **R2** Titles expose videos, sentiments, the favorited charts, updated ids and one season's details.
+  The played, watched, collected and favorited charts take a period; without one Trakt uses `weekly`.
 - **R3** Search returns people and lists, and supports exact matches. Movies and shows can be read
   mixed (`media/*`, `calendars/{target}/media`).
 - **R4** People expose updates, updated ids and the episodes they worked on in a show.
@@ -51,13 +52,12 @@ None — a client library; the reader of the result is app code, not a user on a
 - Smart lists: no public one was found to check the models against.
 - `up_next_nitro` (same shape as `up_next`), recent searches, `PUT /users/settings`, JustWatch
   refresh, `team`, and reports other than for comments.
-- `{period}` for played, watched and collected: live, `yearly` returned the same data as `weekly`.
 - No publish, no push, no change in any app.
 
 ## Steps
 
 - [x] **S1** Fix the streaming calendar and favorites paths (R1)
-- [ ] **S2** Title extras: videos, sentiments, favorited, updated ids, season info (R2)
+- [x] **S2** Title extras: videos, sentiments, favorited, updated ids, chart periods, season info (R2)
 - [ ] **S3** People and list search, exact search, `TraktMediaApi`, media calendars (R3)
 - [ ] **S4** People updates and show episodes (R4)
 - [ ] **S5** Likes, reactions and comment reports (R5)

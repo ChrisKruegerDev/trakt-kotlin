@@ -1,0 +1,30 @@
+{
+  "ids": {
+    "plex": {
+      "guid": "61b180696bfb4feb48515e2b"
+    },
+    "tmdb": 196076,
+    "tvdb": 1928276,
+    "trakt": 257490
+  },
+  "title": "Season 1",
+  "votes": 5959,
+  "images": {
+    "thumb": [
+      "media.trakt.tv/seasons/257490/medium/thumb.webp"
+    ],
+    "poster": [
+      "media.trakt.tv/seasons/257490/medium/poster.webp"
+    ]
+  },
+  "number": 1,
+  "rating": 8.34854793548584,
+  "network": null,
+  "overview": "In a bleak dystopian future, humanity clings to survival deep underground within the confines of a colossal silo. Juliette, an engineer tasked with unraveling the mystery behind the death of a colleague, uncovers startling secrets that threaten the very fabric of their enclosed world.",
+  "updated_at": "2026-11-11T05:16:10.000Z",
+  "first_aired": "2023-05-05T01:00:00.000Z",
+  "episode_count": 10,
+  "total_runtime": 530,
+  "aired_episodes": 10,
+  "original_title": "Season 1"
+}

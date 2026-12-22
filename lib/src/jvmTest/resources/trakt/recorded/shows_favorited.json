@@ -1,0 +1,40 @@
+[
+  {
+    "user_count": 160,
+    "show": {
+      "ids": {
+        "imdb": "tt0903747",
+        "plex": {
+          "guid": "5d9c083402391c001f583d09",
+          "slug": "breaking-bad"
+        },
+        "slug": "breaking-bad",
+        "tmdb": 1396,
+        "tvdb": 81189,
+        "trakt": 1388
+      },
+      "year": 2008,
+      "title": "Breaking Bad",
+      "aired_episodes": 62
+    }
+  },
+  {
+    "user_count": 141,
+    "show": {
+      "ids": {
+        "imdb": "tt0944947",
+        "plex": {
+          "guid": "5d9c086c46115600200aa2fe",
+          "slug": "game-of-thrones"
+        },
+        "slug": "game-of-thrones",
+        "tmdb": 1399,
+        "tvdb": 121361,
+        "trakt": 1390
+      },
+      "year": 2011,
+      "title": "Game of Thrones",
+      "aired_episodes": 73
+    }
+  }
+]

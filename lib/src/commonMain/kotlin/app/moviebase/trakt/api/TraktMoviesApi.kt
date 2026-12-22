@@ -13,17 +13,21 @@ import app.moviebase.trakt.model.TraktBoxOfficeMovie
 import app.moviebase.trakt.model.TraktComment
 import app.moviebase.trakt.model.TraktCommentSort
 import app.moviebase.trakt.model.TraktCredits
+import app.moviebase.trakt.model.TraktFavoritedMovie
 import app.moviebase.trakt.model.TraktList
 import app.moviebase.trakt.model.TraktMovie
 import app.moviebase.trakt.model.TraktMovieCounts
 import app.moviebase.trakt.model.TraktMovieUpdate
+import app.moviebase.trakt.model.TraktPeriod
 import app.moviebase.trakt.model.TraktRating
 import app.moviebase.trakt.model.TraktRelease
+import app.moviebase.trakt.model.TraktSentiments
 import app.moviebase.trakt.model.TraktStats
 import app.moviebase.trakt.model.TraktStudio
 import app.moviebase.trakt.model.TraktTranslation
 import app.moviebase.trakt.model.TraktTrendingMovie
 import app.moviebase.trakt.model.TraktUser
+import app.moviebase.trakt.model.TraktVideo
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
@@ -71,8 +75,9 @@ class TraktMoviesApi(
         page: Int,
         limit: Int,
         extended: TraktExtended? = null,
+        period: TraktPeriod? = null,
     ): List<TraktMovieCounts> = client.get {
-        endPointMovies("played")
+        endPointMoviesChart("played", period)
         parameterPage(page)
         parameterLimit(limit)
         extended?.let { parameterExtended(it) }
@@ -82,8 +87,9 @@ class TraktMoviesApi(
         page: Int,
         limit: Int,
         extended: TraktExtended? = null,
+        period: TraktPeriod? = null,
     ): List<TraktMovieCounts> = client.get {
-        endPointMovies("watched")
+        endPointMoviesChart("watched", period)
         parameterPage(page)
         parameterLimit(limit)
         extended?.let { parameterExtended(it) }
@@ -93,8 +99,9 @@ class TraktMoviesApi(
         page: Int,
         limit: Int,
         extended: TraktExtended? = null,
+        period: TraktPeriod? = null,
     ): List<TraktMovieCounts> = client.get {
-        endPointMovies("collected")
+        endPointMoviesChart("collected", period)
         parameterPage(page)
         parameterLimit(limit)
         extended?.let { parameterExtended(it) }
@@ -143,6 +150,18 @@ class TraktMoviesApi(
         extended?.let { parameterExtended(it) }
     }.body()
 
+    suspend fun getFavorited(
+        page: Int,
+        limit: Int,
+        extended: TraktExtended? = null,
+        period: TraktPeriod? = null,
+    ): List<TraktFavoritedMovie> = client.get {
+        endPointMoviesChart("favorited", period)
+        parameterPage(page)
+        parameterLimit(limit)
+        extended?.let { parameterExtended(it) }
+    }.body()
+
     suspend fun getUpdates(
         startDate: String? = null,
         page: Int = 1,
@@ -156,6 +175,19 @@ class TraktMoviesApi(
         parameterPage(page)
         parameterLimit(limit)
     }.body()
+
+    /**
+     * Trakt ids of all movies updated since [startDate], for refreshing a local cache.
+     */
+    suspend fun getUpdatedIds(
+        startDate: String,
+        page: Int = 1,
+        limit: Int = 10,
+    ): TraktPage<Int> = client.get {
+        endPointMovies("updates", "id", startDate)
+        parameterPage(page)
+        parameterLimit(limit)
+    }.bodyPage()
 
     suspend fun getAliases(movieId: String): List<TraktAlias> = client.get {
         endPointMovie(movieId, "aliases")
@@ -226,6 +258,14 @@ class TraktMoviesApi(
         endPointMovie(movieId, "studios")
     }.body()
 
+    suspend fun getVideos(movieId: String): List<TraktVideo> = client.get {
+        endPointMovie(movieId, "videos")
+    }.body()
+
+    suspend fun getSentiments(movieId: String): TraktSentiments = client.get {
+        endPointMovie(movieId, "sentiments")
+    }.body()
+
     private fun HttpRequestBuilder.endPointMovie(
         movieId: String,
         vararg paths: String,
@@ -235,5 +275,12 @@ class TraktMoviesApi(
 
     private fun HttpRequestBuilder.endPointMovies(vararg paths: String) {
         endPoint("movies", *paths)
+    }
+
+    private fun HttpRequestBuilder.endPointMoviesChart(
+        chart: String,
+        period: TraktPeriod?,
+    ) {
+        endPointMovies(*listOfNotNull(chart, period?.value).toTypedArray())
     }
 }

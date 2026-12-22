@@ -16,6 +16,7 @@ import app.moviebase.trakt.model.TraktRating
 import app.moviebase.trakt.model.TraktStats
 import app.moviebase.trakt.model.TraktTranslation
 import app.moviebase.trakt.model.TraktUser
+import app.moviebase.trakt.model.TraktVideo
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
@@ -116,6 +117,14 @@ class TraktEpisodesApi(
     ): List<TraktUser> = client.get {
         endPointEpisodes(traktSlug, seasonNumber, episodeNumber, "watching")
         extended?.let { parameterExtended(it) }
+    }.body()
+
+    suspend fun getVideos(
+        traktSlug: String,
+        seasonNumber: Int,
+        episodeNumber: Int,
+    ): List<TraktVideo> = client.get {
+        endPointEpisodes(traktSlug, seasonNumber, episodeNumber, "videos")
     }.body()
 
     private fun HttpRequestBuilder.endPointEpisodes(

@@ -3,6 +3,7 @@ package app.moviebase.trakt.api
 import app.moviebase.trakt.TraktExtended
 import app.moviebase.trakt.core.JsonFactory
 import app.moviebase.trakt.core.mockHttpClient
+import app.moviebase.trakt.model.TraktPeriod
 import com.google.common.truth.Truth.assertThat
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -10,6 +11,7 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
+import kotlin.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 
@@ -18,6 +20,13 @@ class TraktMoviesApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "movies/favorited/all?page=1&limit=2" to "recorded/movies_favorited.json",
+                    "movies/played/monthly?page=1&limit=10" to "movies/played.json",
+                    "movies/watched/all?page=1&limit=10" to "movies/watched.json",
+                    "movies/collected/yearly?page=1&limit=10" to "movies/collected.json",
+                    "movies/updates/id/2026-12-20?page=1&limit=5" to "recorded/movies_updated_ids.json",
+                    "movies/tron-legacy-2010/videos" to "recorded/movie_videos.json",
+                    "movies/tron-legacy-2010/sentiments" to "recorded/movie_sentiments.json",
                     "movies/boxoffice" to "movies/boxoffice.json",
                     "movies/played?page=1&limit=10" to "movies/played.json",
                     "movies/watched?page=1&limit=10" to "movies/watched.json",
@@ -193,5 +202,54 @@ class TraktMoviesApiTest {
             assertThat(watched.first().watcherCount).isEqualTo(19141)
             assertThat(collected.first().movie?.ids?.trakt).isEqualTo(916057)
             assertThat(collected.first().collectedCount).isEqualTo(3022)
+        }
+
+    @Test
+    fun `it can fetch the favorited movies of all time`() =
+        runTest {
+            val movies = classToTest.getFavorited(page = 1, limit = 2, period = TraktPeriod.ALL)
+
+            assertThat(movies.first().userCount).isEqualTo(12649)
+            assertThat(movies.first().movie?.title).isEqualTo("Interstellar")
+        }
+
+    @Test
+    fun `it can fetch the movie charts of a period`() =
+        runTest {
+            assertThat(classToTest.getPlayed(page = 1, limit = 10, period = TraktPeriod.MONTHLY)).isNotEmpty()
+            assertThat(classToTest.getWatched(page = 1, limit = 10, period = TraktPeriod.ALL)).isNotEmpty()
+            assertThat(classToTest.getCollected(page = 1, limit = 10, period = TraktPeriod.YEARLY)).isNotEmpty()
+        }
+
+    @Test
+    fun `it can fetch the ids of updated movies`() =
+        runTest {
+            val ids = classToTest.getUpdatedIds(startDate = "2026-12-20", limit = 5)
+
+            assertThat(ids.items).containsExactly(1423495, 1423503, 640991, 996744, 1194283).inOrder()
+        }
+
+    @Test
+    fun `it can fetch movie videos`() =
+        runTest {
+            val video = classToTest.getVideos("tron-legacy-2010").first()
+
+            assertThat(video.title).isEqualTo("TV Spot #3")
+            assertThat(video.site).isEqualTo("youtube")
+            assertThat(video.type).isEqualTo("teaser")
+            assertThat(video.size).isEqualTo(360)
+            assertThat(video.official).isTrue()
+            assertThat(video.publishedAt).isEqualTo(Instant.parse("2010-12-21T07:29:35Z"))
+        }
+
+    @Test
+    fun `it can fetch movie sentiments`() =
+        runTest {
+            val sentiments = classToTest.getSentiments("tron-legacy-2010")
+
+            assertThat(sentiments.commentCount).isEqualTo(78)
+            assertThat(sentiments.bad.first().sentiment).isEqualTo("Weak plot and underdeveloped characters")
+            assertThat(sentiments.bad.first().commentIds).contains(136787)
+            assertThat(sentiments.good).hasSize(2)
         }
 }

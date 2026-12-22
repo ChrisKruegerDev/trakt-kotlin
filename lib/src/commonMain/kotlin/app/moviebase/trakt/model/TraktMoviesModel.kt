@@ -62,6 +62,12 @@ data class TraktBoxOfficeMovie(
 )
 
 @Serializable
+data class TraktFavoritedMovie(
+    @SerialName("user_count") val userCount: Int = 0,
+    @SerialName("movie") val movie: TraktMovie? = null,
+)
+
+@Serializable
 data class TraktMovieUpdate(
     @SerialName("updated_at") val updatedAt: Instant,
     @SerialName("movie") val movie: TraktMovie,
