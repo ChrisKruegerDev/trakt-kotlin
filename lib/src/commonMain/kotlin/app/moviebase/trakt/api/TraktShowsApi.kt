@@ -16,6 +16,7 @@ import app.moviebase.trakt.model.TraktEpisode
 import app.moviebase.trakt.model.TraktFavoritedShow
 import app.moviebase.trakt.model.TraktList
 import app.moviebase.trakt.model.TraktPeriod
+import app.moviebase.trakt.model.TraktProgressReset
 import app.moviebase.trakt.model.TraktRating
 import app.moviebase.trakt.model.TraktSentiments
 import app.moviebase.trakt.model.TraktShow
@@ -32,9 +33,15 @@ import app.moviebase.trakt.model.TraktVideo
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
+import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.contentType
+import kotlin.time.Instant
 
 class TraktShowsApi(
     private val client: HttpClient,
@@ -189,6 +196,40 @@ class TraktShowsApi(
         parameterLimit(limit)
         extended?.let { parameterExtended(it) }
     }.body()
+
+    suspend fun getCollectionProgress(
+        showId: String,
+        hidden: Boolean = false,
+        specials: Boolean = false,
+        countSpecials: Boolean = true,
+    ): TraktShowProgress = client.get {
+        endPointShow(showId, "progress", "collection")
+        parameter("hidden", hidden)
+        parameter("specials", specials)
+        parameter("count_specials", countSpecials)
+    }.body()
+
+    /**
+     * Starts a rewatch: progress ignores everything watched before [resetAt], or before now when null.
+     * Trakt allows this for VIP members only.
+     */
+    suspend fun resetProgress(
+        showId: String,
+        resetAt: Instant? = null,
+    ): TraktProgressReset = client.post {
+        endPointShow(showId, "progress", "watched", "reset")
+        contentType(ContentType.Application.Json)
+        setBody(TraktProgressReset(resetAt))
+    }.body()
+
+    /**
+     * Undoes [resetProgress], so earlier watches count again.
+     */
+    suspend fun undoProgressReset(showId: String) {
+        client.delete {
+            endPointShow(showId, "progress", "watched", "reset")
+        }
+    }
 
     suspend fun getUpdates(
         startDate: String? = null,

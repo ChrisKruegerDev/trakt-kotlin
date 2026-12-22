@@ -11,6 +11,8 @@ class TraktSyncApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "sync/progress/up_next?page=1&limit=10&sort_by=added&sort_how=desc&include_stats=true" to "sync/progress_shows.json",
+                    "sync/progress/watched?page=1&limit=10&hide_completed=true" to "sync/progress_shows.json",
                     "sync/last_activities" to "sync/last_activities.json",
                     "sync/playback" to "sync/playback.json",
                     "sync/playback/movies" to "sync/playback.json",
@@ -92,5 +94,24 @@ class TraktSyncApiTest {
             val items = classToTest.getWatchedMovies(page = 2, limit = 250)
 
             assertThat(items).hasSize(2)
+        }
+
+    @Test
+    fun `it can fetch the next episodes to watch`() =
+        runTest {
+            val item = classToTest.getUpNext(sortBy = "added", sortHow = "desc", includeStats = true).items.single()
+
+            assertThat(item.show?.title).isEqualTo("Dexter: Resurrection")
+            assertThat(item.progress?.completed).isEqualTo(10)
+            assertThat(item.progress?.nextEpisode?.title).isEqualTo("Pilot")
+            assertThat(item.progress?.stats?.minutesLeft).isEqualTo(416)
+        }
+
+    @Test
+    fun `it can fetch the watched progress of all shows`() =
+        runTest {
+            val item = classToTest.getWatchedProgress(hideCompleted = true).items.single()
+
+            assertThat(item.progress?.aired).isEqualTo(18)
         }
 }

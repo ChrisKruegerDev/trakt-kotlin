@@ -1,9 +1,11 @@
 package app.moviebase.trakt.api
 
 import app.moviebase.trakt.TraktExtended
+import app.moviebase.trakt.core.NO_CONTENT
 import app.moviebase.trakt.core.mockHttpClient
 import app.moviebase.trakt.model.TraktPeriod
 import com.google.common.truth.Truth.assertThat
+import kotlin.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 
@@ -12,6 +14,7 @@ class TraktShowsApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "shows/silo/progress/collection?hidden=false&specials=false&count_specials=true" to "shows/progress_collection.json",
                     "shows/favorited?page=1&limit=2" to "recorded/shows_favorited.json",
                     "shows/played/all?page=1&limit=2" to "recorded/shows_played_all.json",
                     "shows/watched/daily?page=1&limit=2" to "recorded/shows_played_all.json",
@@ -165,5 +168,43 @@ class TraktShowsApiTest {
         runTest {
             assertThat(classToTest.getVideos("silo").first().type).isEqualTo("featurette")
             assertThat(classToTest.getSentiments("silo").bad).hasSize(2)
+        }
+
+    @Test
+    fun `it can fetch the collection progress of a show`() =
+        runTest {
+            val progress = classToTest.getCollectionProgress("silo")
+
+            val episodes = progress.seasons.single().episodes
+            assertThat(progress.lastCollectedAt).isEqualTo(Instant.parse("2026-12-01T10:00:00Z"))
+            assertThat(episodes.map { it.completed }).containsExactly(true, false).inOrder()
+            assertThat(episodes.first().collectedAt).isEqualTo(Instant.parse("2026-12-01T10:00:00Z"))
+        }
+
+    @Test
+    fun `it resets the watched progress from now or from a given time`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val shows = TraktShowsApi(mockHttpClient(mapOf("shows/silo/progress/watched/reset" to "shows/progress_reset.json"), requests))
+
+            val reset = shows.resetProgress("silo", Instant.parse("2026-12-01T00:00:00Z"))
+            shows.resetProgress("silo")
+
+            assertThat(reset.resetAt).isEqualTo(Instant.parse("2026-12-01T00:00:00Z"))
+            assertThat(requests).containsExactly(
+                """POST shows/silo/progress/watched/reset {"reset_at":"2026-12-01T00:00:00Z"}""",
+                "POST shows/silo/progress/watched/reset {}",
+            ).inOrder()
+        }
+
+    @Test
+    fun `it undoes a progress reset`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val shows = TraktShowsApi(mockHttpClient(mapOf("shows/silo/progress/watched/reset" to NO_CONTENT), requests))
+
+            shows.undoProgressReset("silo")
+
+            assertThat(requests).containsExactly("DELETE shows/silo/progress/watched/reset")
         }
 }

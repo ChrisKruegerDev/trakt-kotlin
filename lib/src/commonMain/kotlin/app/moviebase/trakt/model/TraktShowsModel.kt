@@ -125,6 +125,21 @@ data class TraktShowProgress(
     @SerialName("next_episode") val nextEpisode: TraktEpisode? = null,
     @SerialName("last_episode") val lastEpisode: TraktEpisode? = null,
     @SerialName("stats") val stats: TraktProgressStats? = null,
+    @SerialName("last_collected_at") val lastCollectedAt: Instant? = null,
+)
+
+/**
+ * Progress of one show in a list; [TraktShowProgress.seasons] is empty there.
+ */
+@Serializable
+data class TraktShowProgressItem(
+    @SerialName("show") val show: TraktShow? = null,
+    @SerialName("progress") val progress: TraktShowProgress? = null,
+)
+
+@Serializable
+data class TraktProgressReset(
+    @SerialName("reset_at") val resetAt: Instant? = null,
 )
 
 @Serializable
@@ -143,6 +158,7 @@ data class TraktEpisodeProgress(
     @SerialName("completed") val completed: Boolean = false,
     @SerialName("last_watched_at") val lastWatchedAt: Instant? = null,
     @SerialName("stats") val stats: TraktProgressStats? = null,
+    @SerialName("collected_at") val collectedAt: Instant? = null,
 )
 
 @Serializable

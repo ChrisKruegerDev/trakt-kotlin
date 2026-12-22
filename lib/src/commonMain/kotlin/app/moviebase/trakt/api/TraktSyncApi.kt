@@ -1,25 +1,25 @@
 package app.moviebase.trakt.api
 
 import app.moviebase.trakt.TraktExtended
-import app.moviebase.trakt.core.endPoint
 import app.moviebase.trakt.core.TraktPage
 import app.moviebase.trakt.core.bodyPage
+import app.moviebase.trakt.core.endPoint
 import app.moviebase.trakt.core.parameterExtended
 import app.moviebase.trakt.core.parameterLimit
 import app.moviebase.trakt.core.parameterPage
 import app.moviebase.trakt.model.TraktCollectionItem
 import app.moviebase.trakt.model.TraktFavoriteItem
+import app.moviebase.trakt.model.TraktHistoryItem
 import app.moviebase.trakt.model.TraktLastActivities
 import app.moviebase.trakt.model.TraktMediaType
-import app.moviebase.trakt.model.pathSegment
-import app.moviebase.trakt.model.TraktRatedItem
-import app.moviebase.trakt.model.TraktWatchedItem
-import app.moviebase.trakt.model.TraktWatchlistItem
-import app.moviebase.trakt.model.TraktHistoryItem
 import app.moviebase.trakt.model.TraktPlaybackItem
+import app.moviebase.trakt.model.TraktRatedItem
+import app.moviebase.trakt.model.TraktShowProgressItem
 import app.moviebase.trakt.model.TraktSyncItems
 import app.moviebase.trakt.model.TraktSyncResponse
-import kotlin.time.Instant
+import app.moviebase.trakt.model.TraktWatchedItem
+import app.moviebase.trakt.model.TraktWatchlistItem
+import app.moviebase.trakt.model.pathSegment
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
@@ -30,6 +30,7 @@ import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import kotlin.time.Instant
 
 class TraktSyncApi(
     private val client: HttpClient,
@@ -399,6 +400,52 @@ class TraktSyncApi(
     suspend fun getLastActivities(): TraktLastActivities = client.get {
         endPointSync("last_activities")
     }.body()
+
+    /**
+     * Shows with a next episode to watch. [TraktPage.pageCount] and [TraktPage.itemCount] are placeholders
+     * here; keep requesting pages until one is empty.
+     */
+    suspend fun getUpNext(
+        page: Int = 1,
+        limit: Int = 10,
+        sortBy: String? = null,
+        sortHow: String? = null,
+        includeStats: Boolean? = null,
+        lifetimeStats: Boolean? = null,
+        extended: TraktExtended? = null,
+    ): TraktPage<TraktShowProgressItem> = client.get {
+        endPointSync("progress", "up_next")
+        parameterPage(page)
+        parameterLimit(limit)
+        sortBy?.let { parameter("sort_by", it) }
+        sortHow?.let { parameter("sort_how", it) }
+        includeStats?.let { parameter("include_stats", it) }
+        lifetimeStats?.let { parameter("lifetime_stats", it) }
+        extended?.let { parameterExtended(it) }
+    }.bodyPage()
+
+    suspend fun getWatchedProgress(
+        page: Int = 1,
+        limit: Int = 10,
+        sortBy: String? = null,
+        sortHow: String? = null,
+        hideCompleted: Boolean? = null,
+        hideNotCompleted: Boolean? = null,
+        onlyRewatching: Boolean? = null,
+        lifetimeStats: Boolean? = null,
+        extended: TraktExtended? = null,
+    ): TraktPage<TraktShowProgressItem> = client.get {
+        endPointSync("progress", "watched")
+        parameterPage(page)
+        parameterLimit(limit)
+        sortBy?.let { parameter("sort_by", it) }
+        sortHow?.let { parameter("sort_how", it) }
+        hideCompleted?.let { parameter("hide_completed", it) }
+        hideNotCompleted?.let { parameter("hide_not_completed", it) }
+        onlyRewatching?.let { parameter("only_rewatching", it) }
+        lifetimeStats?.let { parameter("lifetime_stats", it) }
+        extended?.let { parameterExtended(it) }
+    }.bodyPage()
 
     suspend fun getPlaybackProgress(
         type: TraktMediaType? = null,

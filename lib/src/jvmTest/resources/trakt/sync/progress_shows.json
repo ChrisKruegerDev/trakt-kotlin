@@ -1,0 +1,46 @@
+[
+  {
+    "show": {
+      "ids": {
+        "imdb": "tt33043892",
+        "plex": {
+          "guid": "66aaeee739a7f8cce575083a",
+          "slug": "dexter-resurrection-1"
+        },
+        "slug": "dexter-resurrection",
+        "tmdb": 259909,
+        "tvdb": 452595,
+        "trakt": 249647
+      },
+      "year": 2025,
+      "title": "Dexter: Resurrection",
+      "aired_episodes": 18
+    },
+    "progress": {
+      "aired": 18,
+      "completed": 10,
+      "last_watched_at": "2026-12-20T20:15:00.000Z",
+      "reset_at": null,
+      "next_episode": {
+        "ids": {
+          "imdb": "tt0959621",
+          "plex": {
+            "guid": "5d9c0fc37b5c2e001e6a7045"
+          },
+          "tmdb": 62085,
+          "tvdb": 349232,
+          "trakt": 73482
+        },
+        "title": "Pilot",
+        "number": 1,
+        "season": 1
+      },
+      "last_episode": null,
+      "stats": {
+        "play_count": 10,
+        "minutes_watched": 520,
+        "minutes_left": 416
+      }
+    }
+  }
+]

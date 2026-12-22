@@ -1,0 +1,28 @@
+{
+  "aired": 2,
+  "completed": 1,
+  "last_collected_at": "2026-12-01T10:00:00.000Z",
+  "seasons": [
+    {
+      "number": 1,
+      "title": "Season 1",
+      "aired": 2,
+      "completed": 1,
+      "episodes": [
+        {
+          "number": 1,
+          "completed": true,
+          "collected_at": "2026-12-01T10:00:00.000Z"
+        },
+        {
+          "number": 2,
+          "completed": false,
+          "collected_at": null
+        }
+      ]
+    }
+  ],
+  "hidden_seasons": [],
+  "next_episode": null,
+  "last_episode": null
+}
