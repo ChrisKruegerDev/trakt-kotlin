@@ -53,6 +53,9 @@ This is a Kotlin Multiplatform library for the Trakt API, supporting JVM, JavaSc
    - `TraktSeasonsApi` - Season endpoints
    - `TraktEpisodesApi` - Episode endpoints
    - `TraktSearchApi` - Search functionality
+   - `TraktMediaApi` - Movies and shows in one list
+   - `TraktPeopleApi`, `TraktListsApi`, `TraktCommentsApi`, `TraktNotesApi`
+   - `TraktCalendarsApi`, `TraktScrobbleApi`, `TraktCheckinApi`, `TraktRecommendationsApi`
    - `TraktUsersApi` - User-related operations
    - `TraktSyncApi` - Synchronization features
    - `TraktAuthApi` - Authentication handling
@@ -79,5 +82,12 @@ The project uses Gradle version catalogs (gradle/libs.versions.toml) for depende
 ### Testing Approach
 
 - Unit tests in `jvmTest` using JUnit 5 and Google Truth
-- Integration tests that interact with the actual Trakt API
+- `TraktShowIntegrationTest` and `TraktAccountIntegrationTest` call the live API and are `@Disabled`
+- `mockHttpClient(responses, requests)` answers from fixtures by URL; pass `requests` to assert the method and body of a write
 - Test fixtures for mocked responses in `src/jvmTest/resources/trakt/`
+- `recorded/` holds live responses; replace the identity of other members before adding one
+
+### API Reference
+
+- Docs: https://developer.trakt.tv (the old apiary pages are outdated)
+- Known gaps and what is left out on purpose: `specs/rest-api-gaps.md`

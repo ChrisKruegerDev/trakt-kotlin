@@ -68,7 +68,7 @@ class TraktAuthApi(
      * Generate a device code for devices with limited input capabilities.
      * The user will then visit the verification_url and enter the user_code.
      *
-     * @see [Device Authentication](https://trakt.docs.apiary.io/#reference/authentication-devices)
+     * @see [Device Authentication](https://developer.trakt.tv/)
      */
     suspend fun generateDeviceCode(): TraktDeviceCode = client.post {
         endPointOAuth("device", "code")
@@ -90,7 +90,7 @@ class TraktAuthApi(
      * - 429: Slow Down - polling too quickly
      *
      * @param deviceCode The device_code from the device code response
-     * @see [Device Authentication](https://trakt.docs.apiary.io/#reference/authentication-devices)
+     * @see [Device Authentication](https://developer.trakt.tv/)
      */
     suspend fun pollDeviceToken(deviceCode: String): TraktAccessToken = client.post {
         endPointOAuth("device", "token")
@@ -109,7 +109,7 @@ class TraktAuthApi(
      * This will invalidate the access_token and refresh_token.
      *
      * @param token The access_token to revoke
-     * @see [Token Revocation](https://trakt.docs.apiary.io/#reference/authentication-oauth)
+     * @see [Token Revocation](https://developer.trakt.tv/)
      */
     suspend fun revokeToken(token: String) {
         client.post {
