@@ -15,6 +15,7 @@ class TraktSyncApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "sync/history/movies/5693?start_at=2026-12-01T00:00:00Z&page=1&limit=10" to "recorded/account/history_item.json",
                     "sync/collection/episodes?page=1&limit=100" to "sync/collection_episodes.json",
                     "sync/collection/minimal/movies" to "sync/collection_minimal.json",
                     "sync/collection/minimal/episodes" to "sync/collection_minimal.json",
@@ -182,5 +183,19 @@ class TraktSyncApiTest {
                 """PUT sync/watchlist/7 {"notes":"with Sam"}""",
                 """PUT sync/favorites/8 {"rank":1}""",
             ).inOrder()
+        }
+
+    @Test
+    fun `it can fetch a page of the history of one movie`() =
+        runTest {
+            val page = classToTest.getHistoryPage(
+                type = TraktMediaType.MOVIE,
+                itemId = 5693,
+                startAt = Instant.parse("2026-12-01T00:00:00Z"),
+                page = 1,
+                limit = 10,
+            )
+
+            assertThat(page.items).isNotEmpty()
         }
 }

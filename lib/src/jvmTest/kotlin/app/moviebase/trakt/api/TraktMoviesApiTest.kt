@@ -20,6 +20,10 @@ class TraktMoviesApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "movies/popular?page=1&limit=2" to "recorded/movies_popular.json",
+                    "movies/tron-legacy-2010/related?page=1&limit=2" to "recorded/movies_related.json",
+                    "movies/updates/2026-12-20?page=1&limit=2" to "recorded/movies_updates.json",
+                    "movies/tron-legacy-2010/watching" to "recorded/users_watching.json",
                     "movies/favorited/all?page=1&limit=2" to "recorded/movies_favorited.json",
                     "movies/played/monthly?page=1&limit=10" to "movies/played.json",
                     "movies/watched/all?page=1&limit=10" to "movies/watched.json",
@@ -251,5 +255,27 @@ class TraktMoviesApiTest {
             assertThat(sentiments.bad.first().sentiment).isEqualTo("Weak plot and underdeveloped characters")
             assertThat(sentiments.bad.first().commentIds).contains(136787)
             assertThat(sentiments.good).hasSize(2)
+        }
+
+    @Test
+    fun `it can fetch popular and related movies`() =
+        runTest {
+            assertThat(classToTest.getPopular(page = 1, limit = 2).first().title).isEqualTo("Project Hail Mary")
+            assertThat(classToTest.getRelated("tron-legacy-2010", page = 1, limit = 2).first().title).isEqualTo("Tron")
+        }
+
+    @Test
+    fun `it can fetch updated movies`() =
+        runTest {
+            val update = classToTest.getUpdates("2026-12-20", limit = 2).first()
+
+            assertThat(update.movie?.title).isEqualTo("Alas de ciudad")
+            assertThat(update.updatedAt).isNotNull()
+        }
+
+    @Test
+    fun `it can fetch who is watching`() =
+        runTest {
+            assertThat(classToTest.getUsersWatching("tron-legacy-2010")).hasSize(2)
         }
 }

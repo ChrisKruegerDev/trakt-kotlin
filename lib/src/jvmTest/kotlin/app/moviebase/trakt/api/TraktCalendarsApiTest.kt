@@ -11,6 +11,14 @@ class TraktCalendarsApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "calendars/all/shows/new/2026-12-01/7" to "recorded/calendar_new.json",
+                    "calendars/all/shows/premieres/2026-12-01/7" to "recorded/calendar_premieres.json",
+                    "calendars/all/shows/finales/2026-12-01/7" to "recorded/calendar_finales.json",
+                    "calendars/all/dvd/2026-12-01/7" to "recorded/calendar_dvd.json",
+                    "calendars/my/shows/new/2026-12-01/7" to "recorded/calendar_new.json",
+                    "calendars/my/shows/premieres/2026-12-01/7" to "recorded/calendar_premieres.json",
+                    "calendars/my/shows/finales/2026-12-01/7" to "recorded/calendar_finales.json",
+                    "calendars/my/dvd/2026-12-01/7" to "recorded/calendar_dvd.json",
                     "calendars/my/media/2026-12-01/7" to "recorded/calendar_media.json",
                     "calendars/all/media/2026-12-01/7" to "recorded/calendar_media.json",
                     "calendars/my/shows" to "calendars/shows.json",
@@ -141,5 +149,33 @@ class TraktCalendarsApiTest {
             assertThat(show.firstAired).isEqualTo(Instant.parse("2026-12-01T00:00:00Z"))
             assertThat(movie.movie).isNotNull()
             assertThat(movie.episode).isNull()
+        }
+
+    @Test
+    fun `it can fetch new shows, premieres, finales and dvd releases`() =
+        runTest {
+            val newShow = classToTest.getAllNewShows("2026-12-01", 7).single()
+            val premiere = classToTest.getAllSeasonPremieres("2026-12-01", 7).single()
+            val finale = classToTest.getAllFinales("2026-12-01", 7).single()
+            val dvd = classToTest.getAllDvd("2026-12-01", 7).single()
+
+            assertThat(newShow.show?.title).isEqualTo("Trinity")
+            assertThat(premiere.episode?.number).isEqualTo(1)
+            assertThat(finale.episode?.number).isEqualTo(7)
+            assertThat(dvd.movie?.title).isEqualTo("Coyote vs. Acme")
+        }
+
+    @Test
+    fun `it can fetch my new shows, premieres, finales and dvd releases`() =
+        runTest {
+            val newShow = classToTest.getMyNewShows("2026-12-01", 7).single()
+            val premiere = classToTest.getMySeasonPremieres("2026-12-01", 7).single()
+            val finale = classToTest.getMyFinales("2026-12-01", 7).single()
+            val dvd = classToTest.getMyDvd("2026-12-01", 7).single()
+
+            assertThat(newShow.show?.title).isEqualTo("Trinity")
+            assertThat(premiere.episode?.number).isEqualTo(1)
+            assertThat(finale.episode?.number).isEqualTo(7)
+            assertThat(dvd.movie?.title).isEqualTo("Coyote vs. Acme")
         }
 }

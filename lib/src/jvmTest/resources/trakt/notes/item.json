@@ -1,0 +1,20 @@
+{
+  "attached_to": {
+    "type": "movie"
+  },
+  "type": "movie",
+  "movie": {
+    "ids": {
+      "imdb": "tt12042730",
+      "plex": {
+        "guid": "5e91843e9bec79003fe50ffb",
+        "slug": "project-hail-mary"
+      },
+      "slug": "project-hail-mary-2026",
+      "tmdb": 687163,
+      "trakt": 531178
+    },
+    "year": 2026,
+    "title": "Project Hail Mary"
+  }
+}

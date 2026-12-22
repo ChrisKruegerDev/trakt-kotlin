@@ -1,5 +1,6 @@
 package app.moviebase.trakt.api
 
+import app.moviebase.trakt.core.NO_CONTENT
 import app.moviebase.trakt.core.mockHttpClient
 import app.moviebase.trakt.model.TraktListItemType
 import com.google.common.truth.Truth.assertThat
@@ -11,6 +12,7 @@ class TraktListsApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "lists/42/comments/likes?page=1&limit=10" to "comments/replies.json",
                     "lists/popular/personal?page=1&limit=1" to "recorded/lists_popular_personal.json",
                     "lists/trending/official?page=1&limit=1" to "recorded/lists_popular_personal.json",
                     "lists/best-sci-fi-movies/likes?page=1&limit=2" to "recorded/list_likes.json",
@@ -81,5 +83,23 @@ class TraktListsApiTest {
 
             assertThat(like.likedAt).isNotNull()
             assertThat(like.user?.userName).isNotEmpty()
+        }
+
+    @Test
+    fun `it can fetch the comments of a list`() =
+        runTest {
+            assertThat(classToTest.getListComments("42", sort = "likes")).hasSize(2)
+        }
+
+    @Test
+    fun `it likes and unlikes a list`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val lists = TraktListsApi(mockHttpClient(mapOf("lists/42/like" to NO_CONTENT), requests))
+
+            lists.likeList("42")
+            lists.unlikeList("42")
+
+            assertThat(requests).containsExactly("POST lists/42/like", "DELETE lists/42/like").inOrder()
         }
 }

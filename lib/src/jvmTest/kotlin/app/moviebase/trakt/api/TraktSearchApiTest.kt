@@ -14,6 +14,8 @@ class TraktSearchApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "search/movie?query=tron&years=2010&page=1&limit=2" to "recorded/search_text.json",
+                    "search/show?query=vikings&page=1&limit=2" to "recorded/search_text_show.json",
                     "search/movie/exact?query=TRON:+Legacy" to "recorded/search_exact.json",
                     "search/person?query=bryan+cranston&page=1&limit=1" to "recorded/search_person.json",
                     "search/list?query=marvel&page=1&limit=1" to "recorded/search_list.json",
@@ -74,5 +76,15 @@ class TraktSearchApiTest {
             val result = classToTest.searchPersonIdLookup(TraktIdType.IMDB, "nm0186505").single()
 
             assertThat(result.person.ids.tmdb).isEqualTo(17419)
+        }
+
+    @Test
+    fun `it can search movies and shows by text`() =
+        runTest {
+            val movies = classToTest.searchTextQueryMovie(TraktSearchQuery(query = "tron", years = "2010", page = 1, limit = 2))
+            val shows = classToTest.searchTextQueryShow(TraktSearchQuery(query = "vikings", page = 1, limit = 2))
+
+            assertThat(movies.first().movie?.title).isEqualTo("TRON: Legacy")
+            assertThat(shows.first().show?.title).isEqualTo("Vikings")
         }
 }

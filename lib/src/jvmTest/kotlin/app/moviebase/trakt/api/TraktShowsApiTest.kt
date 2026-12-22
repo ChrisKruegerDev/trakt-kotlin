@@ -14,6 +14,13 @@ class TraktShowsApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "shows/popular?page=1&limit=2" to "recorded/shows_popular.json",
+                    "shows/vikings/related?page=1&limit=2" to "recorded/shows_related.json",
+                    "shows/updates/2026-12-20?page=1&limit=2" to "recorded/shows_updates.json",
+                    "shows/vikings/watching" to "recorded/users_watching.json",
+                    "shows/vikings/translations/de" to "recorded/shows_translations.json",
+                    "shows/vikings/last_episode" to "recorded/show_last_episode.json",
+                    "shows/silo/progress/watched?hidden=false&specials=true&count_specials=false" to "shows/progress_collection.json",
                     "shows/silo/progress/collection?hidden=false&specials=false&count_specials=true" to "shows/progress_collection.json",
                     "shows/favorited?page=1&limit=2" to "recorded/shows_favorited.json",
                     "shows/played/all?page=1&limit=2" to "recorded/shows_played_all.json",
@@ -206,5 +213,40 @@ class TraktShowsApiTest {
             shows.undoProgressReset("silo")
 
             assertThat(requests).containsExactly("DELETE shows/silo/progress/watched/reset")
+        }
+
+    @Test
+    fun `it can fetch popular and related shows`() =
+        runTest {
+            assertThat(classToTest.getPopular(page = 1, limit = 2).first().title).isEqualTo("The Pitt")
+            assertThat(classToTest.getRelated("vikings", page = 1, limit = 2).first().title).isEqualTo("The Last Kingdom")
+        }
+
+    @Test
+    fun `it can fetch updated shows`() =
+        runTest {
+            val update = classToTest.getUpdates("2026-12-20", limit = 2).first()
+
+            assertThat(update.show?.title).isEqualTo("13h France 2")
+            assertThat(update.updatedAt).isNotNull()
+        }
+
+    @Test
+    fun `it can fetch who is watching`() =
+        runTest {
+            assertThat(classToTest.getUsersWatching("vikings")).hasSize(2)
+        }
+
+    @Test
+    fun `it can fetch translations and the last episode`() =
+        runTest {
+            assertThat(classToTest.getTranslations("vikings", "de").single().overview).isNotEmpty()
+            assertThat(classToTest.getLastEpisode("vikings")?.title).isEqualTo("The Last Act")
+        }
+
+    @Test
+    fun `it can fetch the watched progress`() =
+        runTest {
+            assertThat(classToTest.getProgress("silo", specials = true, countSpecials = false).completed).isEqualTo(1)
         }
 }

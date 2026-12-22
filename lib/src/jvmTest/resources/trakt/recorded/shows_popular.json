@@ -1,0 +1,34 @@
+[
+  {
+    "ids": {
+      "imdb": "tt31938062",
+      "plex": {
+        "guid": "66047594f2781fe94954a721",
+        "slug": "the-pitt"
+      },
+      "slug": "the-pitt",
+      "tmdb": 250307,
+      "tvdb": 448176,
+      "trakt": 232884
+    },
+    "year": 2025,
+    "title": "The Pitt",
+    "aired_episodes": 30
+  },
+  {
+    "ids": {
+      "imdb": "tt22202452",
+      "plex": {
+        "guid": "6497f1862313a1f871612318",
+        "slug": "pluribus"
+      },
+      "slug": "pluribus",
+      "tmdb": 225171,
+      "tvdb": 436457,
+      "trakt": 206790
+    },
+    "year": 2025,
+    "title": "Pluribus",
+    "aired_episodes": 9
+  }
+]

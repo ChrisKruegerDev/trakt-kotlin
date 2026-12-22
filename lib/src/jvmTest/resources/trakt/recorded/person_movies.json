@@ -1,0 +1,48 @@
+{
+  "cast": [
+    {
+      "character": "Self",
+      "characters": [
+        "Self"
+      ],
+      "movie": {
+        "ids": {
+          "imdb": "tt38790929",
+          "plex": {
+            "guid": null,
+            "slug": null
+          },
+          "slug": "bill-moyers-a-story-worth-telling",
+          "tmdb": 1873059,
+          "trakt": 1421771
+        },
+        "year": 2027,
+        "title": "Bill Moyers: A Story Worth Telling"
+      }
+    }
+  ],
+  "crew": {
+    "production": [
+      {
+        "job": "Executive Producer",
+        "jobs": [
+          "Executive Producer"
+        ],
+        "movie": {
+          "ids": {
+            "imdb": "tt1355631",
+            "plex": {
+              "guid": "5d776b7796b655001fe12335",
+              "slug": "the-infiltrator-2016"
+            },
+            "slug": "the-infiltrator-2016",
+            "tmdb": 325789,
+            "trakt": 214309
+          },
+          "year": 2016,
+          "title": "The Infiltrator"
+        }
+      }
+    ]
+  }
+}

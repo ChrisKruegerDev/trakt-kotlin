@@ -1,0 +1,54 @@
+{
+  "cast": [
+    {
+      "character": "Self",
+      "characters": [
+        "Self"
+      ],
+      "episode_count": 1,
+      "series_regular": false,
+      "show": {
+        "ids": {
+          "imdb": "tt43575046",
+          "plex": {
+            "guid": "6a2ec315521fe94eff3504f2",
+            "slug": null
+          },
+          "slug": "after-hours-with-james-corden",
+          "tmdb": 325434,
+          "tvdb": null,
+          "trakt": 320413
+        },
+        "year": 2026,
+        "title": "FIFA World Cup on FOX After Hours with James Corden",
+        "aired_episodes": 26
+      }
+    }
+  ],
+  "crew": {
+    "production": [
+      {
+        "job": "Executive Producer",
+        "jobs": [
+          "Executive Producer"
+        ],
+        "show": {
+          "ids": {
+            "imdb": "tt35466672",
+            "plex": {
+              "guid": "679960dab0ac6cec256baf3f",
+              "slug": "malcolm-in-the-middle-lifes-still-unfair"
+            },
+            "slug": "malcolm-in-the-middle-life-s-still-unfair",
+            "tmdb": 279471,
+            "tvdb": 457779,
+            "trakt": 269843
+          },
+          "year": 2026,
+          "title": "Malcolm in the Middle: Life's Still Unfair",
+          "aired_episodes": 4
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "ids": {
+      "imdb": "tt0084827",
+      "plex": {
+        "guid": "5d7768248718ba001e3115f7",
+        "slug": "tron"
+      },
+      "slug": "tron-1982",
+      "tmdb": 97,
+      "trakt": 66
+    },
+    "year": 1982,
+    "title": "Tron"
+  },
+  {
+    "ids": {
+      "imdb": "tt1677720",
+      "plex": {
+        "guid": "5d776b8ead5437001f7a3218",
+        "slug": "ready-player-one"
+      },
+      "slug": "ready-player-one-2018",
+      "tmdb": 333339,
+      "trakt": 214279
+    },
+    "year": 2018,
+    "title": "Ready Player One"
+  }
+]

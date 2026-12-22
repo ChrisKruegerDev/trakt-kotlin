@@ -1,0 +1,31 @@
+{
+  "approved_at": "2026-12-01T10:00:00.000Z",
+  "user": {
+    "ids": {
+      "slug": "member5",
+      "trakt": 1005
+    },
+    "images": {
+      "avatar": {
+        "full": "https://media.trakt.tv/images/placeholders/full/avatar.png"
+      }
+    },
+    "username": "member5",
+    "private": false,
+    "deleted": false,
+    "joined_at": "2020-07-18T22:04:19.000Z",
+    "location": null,
+    "about": null,
+    "name": "Member 5",
+    "gender": null,
+    "age": null,
+    "vip": false,
+    "vip_ep": false,
+    "vip_veteran_since": null,
+    "vip_veteran_years": null,
+    "vip_veteran_tier": null,
+    "vip_veteran_title": null,
+    "vip_cover_image": null,
+    "director": false
+  }
+}

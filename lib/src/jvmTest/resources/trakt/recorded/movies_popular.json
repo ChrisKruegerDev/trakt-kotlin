@@ -1,0 +1,30 @@
+[
+  {
+    "ids": {
+      "imdb": "tt12042730",
+      "plex": {
+        "guid": "5e91843e9bec79003fe50ffb",
+        "slug": "project-hail-mary"
+      },
+      "slug": "project-hail-mary-2026",
+      "tmdb": 687163,
+      "trakt": 531178
+    },
+    "year": 2026,
+    "title": "Project Hail Mary"
+  },
+  {
+    "ids": {
+      "imdb": "tt22084616",
+      "plex": {
+        "guid": "6328b12fe57cbf75cce17c02",
+        "slug": "spider-man-brand-new-day"
+      },
+      "slug": "spider-man-brand-new-day-2026",
+      "tmdb": 969681,
+      "trakt": 905132
+    },
+    "year": 2026,
+    "title": "Spider-Man: Brand New Day"
+  }
+]

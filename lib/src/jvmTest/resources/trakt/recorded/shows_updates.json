@@ -1,0 +1,40 @@
+[
+  {
+    "updated_at": "2026-12-20T07:04:14.000Z",
+    "show": {
+      "ids": {
+        "imdb": "tt0480277",
+        "plex": {
+          "guid": null,
+          "slug": null
+        },
+        "slug": "13h",
+        "tmdb": 340154,
+        "tvdb": null,
+        "trakt": 332267
+      },
+      "year": 1986,
+      "title": "13h France 2",
+      "aired_episodes": 2
+    }
+  },
+  {
+    "updated_at": "2026-12-20T07:04:58.000Z",
+    "show": {
+      "ids": {
+        "imdb": "tt0278238",
+        "plex": {
+          "guid": "5d9c0874705e7a001e6ddd35",
+          "slug": "samurai-jack"
+        },
+        "slug": "samurai-jack",
+        "tmdb": 2723,
+        "tvdb": 75164,
+        "trakt": 2705
+      },
+      "year": 2001,
+      "title": "Samurai Jack",
+      "aired_episodes": 60
+    }
+  }
+]

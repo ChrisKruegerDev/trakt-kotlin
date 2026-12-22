@@ -1,0 +1,34 @@
+[
+  {
+    "ids": {
+      "imdb": "tt4179452",
+      "plex": {
+        "guid": "5d9c08030aaccd001f8ec836",
+        "slug": "the-last-kingdom"
+      },
+      "slug": "the-last-kingdom",
+      "tmdb": 63333,
+      "tvdb": 298566,
+      "trakt": 100688
+    },
+    "year": 2015,
+    "title": "The Last Kingdom",
+    "aired_episodes": 46
+  },
+  {
+    "ids": {
+      "imdb": "tt5622316",
+      "plex": {
+        "guid": "5d9c091608fddd001f2a7482",
+        "slug": "the-chosen"
+      },
+      "slug": "the-chosen",
+      "tmdb": 85077,
+      "tvdb": 356992,
+      "trakt": 155359
+    },
+    "year": 2019,
+    "title": "The Chosen",
+    "aired_episodes": 46
+  }
+]

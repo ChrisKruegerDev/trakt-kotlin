@@ -17,6 +17,8 @@ class TraktCommentsApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "comments/recent/reviews/movies?include_replies=false&page=1&limit=2" to "recorded/comments_recent.json",
+                    "comments/updates/all/shows?page=1&limit=2" to "recorded/comments_updates.json",
                     "comments/1035361/likes?page=1&limit=2" to "recorded/comment_likes.json",
                     "comments/1035361/reactions?page=1&limit=2" to "recorded/comment_reactions.json",
                     "comments/1035361/reactions/summary" to "recorded/comment_reaction_summary.json",
@@ -130,5 +132,16 @@ class TraktCommentsApiTest {
             comments.reportComment(1, TraktCommentReport(TraktCommentReportReason.TOO_SHORT, "one word"))
 
             assertThat(requests).containsExactly("""POST comments/1/report {"reason":"too_short","message":"one word"}""")
+        }
+
+    @Test
+    fun `it can fetch recent and updated comments`() =
+        runTest {
+            val recent = classToTest.getRecent("reviews", TraktMediaType.MOVIE, includeReplies = false, limit = 2)
+            val updated = classToTest.getUpdates("all", TraktMediaType.SHOW, limit = 2)
+
+            assertThat(recent.first().movie?.title).isEqualTo("2001: A Space Odyssey")
+            assertThat(updated.first().show?.title).isEqualTo("The Wonderfully Weird World of Gumball")
+            assertThat(updated.first().comment?.id).isEqualTo(1182012)
         }
 }

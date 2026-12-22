@@ -1,0 +1,36 @@
+[
+  {
+    "show": {
+      "ids": {
+        "imdb": "tt37433759",
+        "plex": {
+          "guid": "685d6d2fda2ab5b6ac0f44e7",
+          "slug": null
+        },
+        "slug": "trinity-2026",
+        "tmdb": 294607,
+        "tvdb": 465102,
+        "trakt": 289469
+      },
+      "year": 2026,
+      "title": "Trinity",
+      "aired_episodes": 7
+    },
+    "episode": {
+      "ids": {
+        "imdb": "tt37434425",
+        "plex": {
+          "guid": "685d6d32da2ab5b6ac0f4502"
+        },
+        "tmdb": 6336109,
+        "tvdb": 11212362,
+        "trakt": 13253196
+      },
+      "title": "The Boat Comes First",
+      "number": 1,
+      "season": 1
+    },
+    "first_aired": "2026-12-01T00:00:00.000Z",
+    "released": "2026-12-01"
+  }
+]

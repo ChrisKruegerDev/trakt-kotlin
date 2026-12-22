@@ -1,0 +1,29 @@
+[
+  {
+    "rated_at": "2026-12-01T10:00:00.000Z",
+    "rating": 9,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 3950
+      }
+    },
+    "show": {
+      "ids": {
+        "imdb": "tt33043892",
+        "plex": {
+          "guid": "66aaeee739a7f8cce575083a",
+          "slug": "dexter-resurrection-1"
+        },
+        "slug": "dexter-resurrection",
+        "tmdb": 259909,
+        "tvdb": 452595,
+        "trakt": 249647
+      },
+      "year": 2025,
+      "title": "Dexter: Resurrection",
+      "aired_episodes": 18
+    }
+  }
+]

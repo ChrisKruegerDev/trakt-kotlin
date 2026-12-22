@@ -11,6 +11,9 @@ class TraktSeasonsApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "shows/vikings/seasons/1/ratings" to "recorded/season_ratings.json",
+                    "shows/vikings/seasons/1/translations/de" to "recorded/episodes_translations.json",
+                    "shows/vikings/seasons/1/watching" to "recorded/users_watching.json",
                     "shows/silo/seasons/1/videos" to "recorded/season_videos.json",
                     "shows/silo/seasons/1/info?extended=full" to "recorded/season_info.json",
                     "shows/the-expanse/seasons/4?extended=full" to "seasons/seasons_episodes_expanse_season_4.json",
@@ -45,5 +48,23 @@ class TraktSeasonsApiTest {
             assertThat(season.title).isEqualTo("Season 1")
             assertThat(season.episodeCount).isEqualTo(10)
             assertThat(season.images?.poster).isNotEmpty()
+        }
+
+    @Test
+    fun `it can fetch ratings`() =
+        runTest {
+            assertThat(classToTest.getRatings("vikings", 1).resolvedVotes).isEqualTo(3348)
+        }
+
+    @Test
+    fun `it can fetch translations`() =
+        runTest {
+            assertThat(classToTest.getTranslations("vikings", 1, "de").single().overview).isNotEmpty()
+        }
+
+    @Test
+    fun `it can fetch who is watching`() =
+        runTest {
+            assertThat(classToTest.getUsersWatching("vikings", 1)).hasSize(2)
         }
 }

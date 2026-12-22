@@ -5,6 +5,7 @@ import app.moviebase.trakt.core.NO_CONTENT
 import app.moviebase.trakt.core.mockHttpClient
 import app.moviebase.trakt.model.TraktCommentSort
 import app.moviebase.trakt.model.TraktHiddenSection
+import app.moviebase.trakt.model.TraktList
 import app.moviebase.trakt.model.TraktListItemUpdate
 import app.moviebase.trakt.model.TraktMediaType
 import app.moviebase.trakt.model.TraktReactionType
@@ -20,6 +21,8 @@ class TraktUsersApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "users/me/ratings/seasons/9?page=1&limit=1000" to "users/ratings_seasons.json",
+                    "users/me/ratings/episodes?page=1&limit=1000" to "recorded/account/ratings_episodes.json",
                     "users/requests/following" to "users/follow_requests.json",
                     "users/blocked" to "users/blocked.json",
                     "users/hidden/dropped?page=1&limit=1000" to "users/hidden_dropped.json",
@@ -441,6 +444,49 @@ class TraktUsersApiTest {
                 "POST users/sean/lists/42/like",
                 "DELETE users/sean/lists/42/like",
                 """PUT users/me/lists/42/items/7 {"notes":"rewatch","rank":2}""",
+            ).inOrder()
+        }
+
+    @Test
+    fun `it can fetch season and episode ratings`() =
+        runTest {
+            assertThat(classToTest.getRatingsSeasons(rating = 9).first().type).isEqualTo(TraktMediaType.SEASON)
+            assertThat(classToTest.getRatingsEpisodes().first().type).isEqualTo(TraktMediaType.EPISODE)
+        }
+
+    @Test
+    fun `it creates and deletes a list`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val created = TraktUsersApi(mockHttpClient(mapOf("users/me/lists" to "recorded/account/list_summary.json"), requests))
+                .createList(list = TraktList(name = "Rewatch"))
+            TraktUsersApi(mockHttpClient(mapOf("users/me/lists/42" to NO_CONTENT), requests)).deleteList(listId = "42")
+
+            assertThat(created.name).isNotEmpty()
+            assertThat(requests).containsExactly("""POST users/me/lists {"name":"Rewatch"}""", "DELETE users/me/lists/42").inOrder()
+        }
+
+    @Test
+    fun `it follows a user and answers follow requests`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val answer = TraktUsersApi(
+                mockHttpClient(mapOf("users/sean/follow" to "users/follow_response.json", "users/requests/3" to "users/follow_response.json"), requests),
+            )
+            val noAnswer = TraktUsersApi(
+                mockHttpClient(mapOf("users/sean/follow" to NO_CONTENT, "users/requests/4" to NO_CONTENT), requests),
+            )
+
+            assertThat(answer.follow(TraktUserSlug("sean")).approvedAt).isEqualTo(Instant.parse("2026-12-01T10:00:00Z"))
+            answer.approveFollowRequest(3)
+            noAnswer.unfollow(TraktUserSlug("sean"))
+            noAnswer.denyFollowRequest(4)
+
+            assertThat(requests).containsExactly(
+                "POST users/sean/follow",
+                "POST users/requests/3",
+                "DELETE users/sean/follow",
+                "DELETE users/requests/4",
             ).inOrder()
         }
 }

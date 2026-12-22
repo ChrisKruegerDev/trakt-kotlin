@@ -1,0 +1,19 @@
+[
+  {
+    "movie": {
+      "ids": {
+        "imdb": "tt1756855",
+        "plex": {
+          "guid": "5d77707b81ba41001faf1629",
+          "slug": "coyote-vs-acme"
+        },
+        "slug": "coyote-vs-acme-2026",
+        "tmdb": 1204680,
+        "trakt": 970531
+      },
+      "year": 2026,
+      "title": "Coyote vs. Acme"
+    },
+    "released": "2026-12-01"
+  }
+]

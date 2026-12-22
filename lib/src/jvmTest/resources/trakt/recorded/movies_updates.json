@@ -1,0 +1,36 @@
+[
+  {
+    "updated_at": "2026-12-20T07:04:40.000Z",
+    "movie": {
+      "ids": {
+        "imdb": "tt37544220",
+        "plex": {
+          "guid": null,
+          "slug": null
+        },
+        "slug": "alas-de-ciudad-2025",
+        "tmdb": 1885367,
+        "trakt": 1423495
+      },
+      "year": 2025,
+      "title": "Alas de ciudad"
+    }
+  },
+  {
+    "updated_at": "2026-12-20T07:05:03.000Z",
+    "movie": {
+      "ids": {
+        "imdb": "tt48338511",
+        "plex": {
+          "guid": "6ac76204a4ecff34ea6e05dd",
+          "slug": null
+        },
+        "slug": "vice-queen",
+        "tmdb": 1885622,
+        "trakt": 1423503
+      },
+      "year": 2027,
+      "title": "Vice Queen"
+    }
+  }
+]

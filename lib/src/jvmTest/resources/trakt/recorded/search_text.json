@@ -1,0 +1,241 @@
+[
+  {
+    "score": 578730123365189600,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt1104001",
+        "plex": {
+          "guid": "5d77684561141d001fb17810",
+          "slug": "tron-legacy"
+        },
+        "slug": "tron-legacy-2010",
+        "tmdb": 20526,
+        "trakt": 12601
+      },
+      "year": 2010,
+      "title": "TRON: Legacy",
+      "votes": 18574,
+      "colors": {
+        "poster": [
+          "#59AFBB",
+          "#062C41"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "science-fiction"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/movies/12601/medium/logo.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/movies/12601/medium/thumb.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/movies/12601/medium/banner.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/movies/12601/medium/fanart.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/movies/12601/medium/poster.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/movies/12601/medium/clearart.webp"
+        ]
+      },
+      "rating": 7.17863130569458,
+      "status": "released",
+      "country": "us",
+      "runtime": 126,
+      "tagline": "The game has changed.",
+      "trailer": "https://youtube.com/watch?v=m9CTGwEZiPk",
+      "homepage": "https://movies.disney.com/tron-legacy",
+      "language": "en",
+      "overview": "Sam Flynn, the tech-savvy and daring son of Kevin Flynn, investigates his father's disappearance and is pulled into The Grid. With the help of a mysterious program named Quorra, Sam quests to stop evil dictator Clu from crossing into the real world.",
+      "released": "2010-12-17",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "dystopia",
+        "epic",
+        "cyberpunk",
+        "artificial-intelligence-a-i"
+      ],
+      "social_ids": {
+        "twitter": "TronLegacy",
+        "facebook": "Tron",
+        "instagram": null,
+        "wikipedia": "Tron:_Legacy"
+      },
+      "updated_at": "2026-12-10T07:34:16.000Z",
+      "after_credits": false,
+      "certification": "PG",
+      "comment_count": 90,
+      "during_credits": false,
+      "original_title": "TRON: Legacy",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "score": 578730123365189600,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt6604188",
+        "plex": {
+          "guid": "5d7770637a53e9001e7a190f",
+          "slug": "tron-ares"
+        },
+        "slug": "tron-ares-2025",
+        "tmdb": 533533,
+        "trakt": 385396
+      },
+      "year": 2025,
+      "title": "TRON: Ares",
+      "votes": 12316,
+      "colors": {
+        "poster": [
+          "#B36A59",
+          "#37130F"
+        ]
+      },
+      "genres": [
+        "science-fiction",
+        "adventure",
+        "action"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/movies/385396/medium/logo.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/movies/385396/medium/thumb.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/movies/385396/medium/banner.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/movies/385396/medium/fanart.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/movies/385396/medium/poster.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/movies/385396/medium/clearart.webp"
+        ]
+      },
+      "rating": 6.487490177154541,
+      "status": "released",
+      "country": "us",
+      "runtime": 119,
+      "tagline": "No going back.",
+      "trailer": "https://youtube.com/watch?v=gNa0j4mQo1k",
+      "homepage": "https://movies.disney.com/tron-ares",
+      "language": "en",
+      "overview": "A highly sophisticated Program called Ares is sent from the digital world into the real world on a dangerous mission, marking humankind's first encounter with A.I. beings.",
+      "released": "2025-10-10",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "epic",
+        "cyberpunk",
+        "artificial-intelligence-a-i"
+      ],
+      "social_ids": {
+        "twitter": "",
+        "facebook": "Tron",
+        "instagram": "",
+        "wikipedia": "Tron:_Ares"
+      },
+      "updated_at": "2026-12-22T08:34:57.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 154,
+      "during_credits": false,
+      "original_title": "Tron: Ares",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "score": 578730123365189600,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt2306299",
+        "plex": {
+          "guid": "5d9c0844e98e47001eb0b61e",
+          "slug": "vikings"
+        },
+        "slug": "vikings",
+        "tmdb": 44217,
+        "tvdb": 260449,
+        "trakt": 43973
+      },
+      "airs": {
+        "day": "Friday",
+        "time": "21:00",
+        "timezone": "America/Toronto"
+      },
+      "year": 2013,
+      "title": "Vikings",
+      "votes": 21963,
+      "colors": {
+        "poster": [
+          "#A6A49F",
+          "#2B2421"
+        ]
+      },
+      "ending": "concluded",
+      "genres": [
+        "drama",
+        "action",
+        "adventure",
+        "war"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/shows/43973/medium/logo.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/shows/43973/medium/thumb.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/shows/43973/medium/banner.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/shows/43973/medium/fanart.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/shows/43973/medium/poster.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/shows/43973/medium/clearart.webp"
+        ]
+      },
+      "rating": 8.41966724395752,
+      "status": "ended",
+      "country": "ca",
+      "network": "History",
+      "runtime": 45,
+      "tagline": "The world will be ours",
+      "trailer": "https://youtube.com/watch?v=7rcozIVtujw",
+      "homepage": "https://www.history.com/shows/vikings",
+      "language": "en",
+      "overview": "The adventures of Ragnar Lothbrok, the greatest hero of his age. The series tells the sagas of Ragnar's band of Viking brothers and his family, as he rises to become King of the Viking tribes. As well as being a fearless warrior, Ragnar embodies the Norse traditions of devotion to the gods. Legend has it that he was a direct descendant of Odin, the god of war and warriors.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "historical-drama",
+        "mythology",
+        "historical-epic",
+        "epic"
+      ],
+      "last_aired": "2020-12-31T02:00:00.000Z",
+      "social_ids": {
+        "twitter": "HistoryVikings",
+        "facebook": "Vikings",
+        "instagram": "historyvikings",
+        "wikipedia": "Vikings_(TV_series)"
+      },
+      "updated_at": "2026-12-18T07:30:08.000Z",
+      "first_aired": "2013-03-04T02:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 146,
+      "total_runtime": 4060,
+      "aired_episodes": 89,
+      "original_title": "Vikings",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "km",
+        "ko",
+        "lt",
+        "lv",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "score": 578730123365189600,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt11311302",
+        "plex": {
+          "guid": "5e26ebca8596ec003d4aac42",
+          "slug": "vikings-valhalla"
+        },
+        "slug": "vikings-valhalla",
+        "tmdb": 116135,
+        "tvdb": 372700,
+        "trakt": 155511
+      },
+      "airs": {
+        "day": "Friday",
+        "time": "03:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2022,
+      "title": "Vikings: Valhalla",
+      "votes": 4482,
+      "colors": {
+        "poster": [
+          "#C0642F",
+          "#460C04"
+        ]
+      },
+      "ending": "concluded",
+      "genres": [
+        "action",
+        "drama",
+        "adventure",
+        "war",
+        "history"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/shows/155511/medium/logo.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/shows/155511/medium/thumb.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/shows/155511/medium/banner.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/shows/155511/medium/fanart.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/shows/155511/medium/poster.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/shows/155511/medium/clearart.webp"
+        ]
+      },
+      "rating": 7.651939868927002,
+      "status": "ended",
+      "country": "us",
+      "network": "Netflix",
+      "runtime": 49,
+      "tagline": "Kneel to no one.",
+      "trailer": "https://youtube.com/watch?v=Yi4YnwFT7Gk",
+      "homepage": "https://www.netflix.com/title/81149450",
+      "language": "en",
+      "overview": "In this sequel to \"Vikings,\" a hundred years have passed and a new generation of legendary heroes arises to forge its own destiny — and make history.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "historical-drama",
+        "survival",
+        "epic",
+        "historical-epic"
+      ],
+      "last_aired": "2024-07-11T07:00:00.000Z",
+      "social_ids": {
+        "twitter": "NetflixValhalla",
+        "facebook": "netflixvalhalla",
+        "instagram": "netflixvalhalla",
+        "wikipedia": "Vikings:_Valhalla"
+      },
+      "updated_at": "2026-12-20T08:19:54.000Z",
+      "first_aired": "2022-02-25T08:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 21,
+      "total_runtime": 1191,
+      "aired_episodes": 24,
+      "original_title": "Vikings: Valhalla",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "my",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  }
+]

@@ -10,6 +10,8 @@ class TraktEpisodesApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "shows/vikings/seasons/1/episodes/1/translations/de" to "recorded/episodes_translations.json",
+                    "shows/vikings/seasons/1/episodes/1/watching" to "recorded/users_watching.json",
                     "shows/silo/seasons/1/episodes/1/videos" to "recorded/episode_videos.json",
                 ),
         )
@@ -23,5 +25,17 @@ class TraktEpisodesApiTest {
 
             assertThat(videos).hasSize(2)
             assertThat(videos.first().type).isEqualTo("clip")
+        }
+
+    @Test
+    fun `it can fetch translations`() =
+        runTest {
+            assertThat(classToTest.getTranslations("vikings", 1, 1, "de").single().title).isEqualTo("Initiationsriten")
+        }
+
+    @Test
+    fun `it can fetch who is watching`() =
+        runTest {
+            assertThat(classToTest.getUsersWatching("vikings", 1, 1)).hasSize(2)
         }
 }

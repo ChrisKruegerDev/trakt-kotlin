@@ -1,0 +1,116 @@
+[
+  {
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt36985473",
+        "plex": {
+          "guid": "682dfa6ebb8da03261899d5c",
+          "slug": "the-wonderfully-weird-world-of-gumball"
+        },
+        "slug": "the-wonderfully-weird-world-of-gumball",
+        "tmdb": 291904,
+        "tvdb": 464881,
+        "trakt": 286042
+      },
+      "year": 2025,
+      "title": "The Wonderfully Weird World of Gumball",
+      "aired_episodes": 40
+    },
+    "comment": {
+      "id": 1182012,
+      "comment": "Toned down, even infantilizes Gumball and Darwin. Gumball wasnt as annoying or self absorbed as he was in TAWOG, which is kinda his whole thing.\n\nWhile Darwin becomes more \"innocent and childlike\" a lot more since 6th season. Probably trying to market the new show to a new younger audience while trying to keep the old fan of the show, which i dont know if it work.\n\n\n\nThe animation are great, but the overall writing fell when compared to the OG show. A decent show for kids to watch, idk about the other people who grew up with TAWOG tho",
+      "gif": null,
+      "spoiler": false,
+      "review": false,
+      "parent_id": 0,
+      "created_at": "2026-12-22T12:48:41.000Z",
+      "updated_at": "2026-12-22T12:48:41.000Z",
+      "replies": 0,
+      "likes": 0,
+      "language": "en",
+      "user": {
+        "ids": {
+          "slug": "member3",
+          "trakt": 1003
+        },
+        "images": {
+          "avatar": {
+            "full": "https://media.trakt.tv/images/placeholders/full/avatar.png"
+          }
+        },
+        "username": "member3",
+        "private": false,
+        "deleted": false,
+        "joined_at": "2022-09-04T16:14:40.000Z",
+        "location": null,
+        "about": null,
+        "name": "Member 3",
+        "gender": null,
+        "age": null,
+        "vip": false,
+        "vip_ep": false,
+        "vip_veteran_since": null,
+        "vip_veteran_years": null,
+        "vip_veteran_tier": null,
+        "vip_veteran_title": null,
+        "vip_cover_image": null,
+        "director": false
+      },
+      "user_rating": null,
+      "user_stats": {
+        "rating": null,
+        "play_count": 22,
+        "completed_count": 22
+      }
+    }
+  },
+  {
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt37196475",
+        "plex": {
+          "guid": "68465eeb09de54bbf81ce0c5",
+          "slug": null
+        },
+        "slug": "frisco-king",
+        "tmdb": 296244,
+        "tvdb": 464494,
+        "trakt": 292296
+      },
+      "year": 2026,
+      "title": "Frisco King",
+      "aired_episodes": 2
+    },
+    "comment": {
+      "id": 1182010,
+      "comment": "So far, it feels more like Samuel stringing together a compilation of his most iconic lines, complete with some racist undertones, while riding on the coattails of Tulsa King. I hope it finds its own footing and improves as it goes along.",
+      "gif": null,
+      "spoiler": false,
+      "review": false,
+      "parent_id": 0,
+      "created_at": "2026-12-22T12:44:53.000Z",
+      "updated_at": "2026-12-22T12:44:53.000Z",
+      "replies": 0,
+      "likes": 0,
+      "language": "en",
+      "user": {
+        "ids": {
+          "slug": "member4",
+          "trakt": 1004
+        },
+        "username": "member4",
+        "private": true,
+        "deleted": false,
+        "name": "Member 4"
+      },
+      "user_rating": null,
+      "user_stats": {
+        "rating": null,
+        "play_count": 2,
+        "completed_count": 2
+      }
+    }
+  }
+]
