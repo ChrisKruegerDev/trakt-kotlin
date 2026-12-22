@@ -1,8 +1,12 @@
 package app.moviebase.trakt.api
 
+import app.moviebase.trakt.core.NO_CONTENT
 import app.moviebase.trakt.core.mockHttpClient
+import app.moviebase.trakt.model.TraktListItemUpdate
 import app.moviebase.trakt.model.TraktMediaType
+import app.moviebase.trakt.model.TraktWatchlistUpdate
 import com.google.common.truth.Truth.assertThat
+import kotlin.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 
@@ -11,6 +15,10 @@ class TraktSyncApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "sync/collection/episodes?page=1&limit=100" to "sync/collection_episodes.json",
+                    "sync/collection/minimal/movies" to "sync/collection_minimal.json",
+                    "sync/collection/minimal/episodes" to "sync/collection_minimal.json",
+                    "sync/collection/minimal/shows" to "sync/collection_minimal_shows.json",
                     "sync/progress/up_next?page=1&limit=10&sort_by=added&sort_how=desc&include_stats=true" to "sync/progress_shows.json",
                     "sync/progress/watched?page=1&limit=10&hide_completed=true" to "sync/progress_shows.json",
                     "sync/last_activities" to "sync/last_activities.json",
@@ -113,5 +121,66 @@ class TraktSyncApiTest {
             val item = classToTest.getWatchedProgress(hideCompleted = true).items.single()
 
             assertThat(item.progress?.aired).isEqualTo(18)
+        }
+
+    @Test
+    fun `it can fetch collected episodes`() =
+        runTest {
+            val item = classToTest.getCollectionEpisodes().items.single()
+
+            assertThat(item.episode?.title).isEqualTo("Pilot")
+            assertThat(item.collectedAt).isEqualTo(Instant.parse("2026-12-01T10:00:00Z"))
+        }
+
+    @Test
+    fun `it can fetch the minimal collection`() =
+        runTest {
+            val collectedAt = Instant.parse("2026-12-01T10:00:00Z")
+
+            assertThat(classToTest.getMinimalCollectionMovies()).containsExactly(102156, collectedAt)
+            assertThat(classToTest.getMinimalCollectionEpisodes()).containsExactly(102156, collectedAt)
+            assertThat(classToTest.getMinimalCollectionShows()[1388]?.get(1)?.get(2)).isEqualTo(collectedAt)
+        }
+
+    @Test
+    fun `it reorders the watchlist and favorites`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val sync = TraktSyncApi(
+                mockHttpClient(mapOf("sync/watchlist/reorder" to "sync/reorder.json", "sync/favorites/reorder" to "sync/reorder.json"), requests),
+            )
+
+            val watchlist = sync.reorderWatchlist(listOf(3, 1))
+            sync.reorderFavorites(listOf(2))
+
+            assertThat(watchlist.updated).isEqualTo(2)
+            assertThat(watchlist.skippedIds).containsExactly(99L)
+            assertThat(requests).containsExactly(
+                """POST sync/watchlist/reorder {"rank":[3,1]}""",
+                """POST sync/favorites/reorder {"rank":[2]}""",
+            ).inOrder()
+        }
+
+    @Test
+    fun `it updates the watchlist and single entries`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val sync = TraktSyncApi(
+                mockHttpClient(
+                    mapOf("sync/watchlist" to "sync/watchlist_update.json", "sync/watchlist/7" to NO_CONTENT, "sync/favorites/8" to NO_CONTENT),
+                    requests,
+                ),
+            )
+
+            val watchlist = sync.updateWatchlist(TraktWatchlistUpdate(sortBy = "added", sortHow = "desc"))
+            sync.updateWatchlistItem(7, TraktListItemUpdate(notes = "with Sam"))
+            sync.updateFavoriteItem(8, TraktListItemUpdate(rank = 1))
+
+            assertThat(watchlist.sortBy).isEqualTo("added")
+            assertThat(requests).containsExactly(
+                """PUT sync/watchlist {"sort_by":"added","sort_how":"desc"}""",
+                """PUT sync/watchlist/7 {"notes":"with Sam"}""",
+                """PUT sync/favorites/8 {"rank":1}""",
+            ).inOrder()
         }
 }

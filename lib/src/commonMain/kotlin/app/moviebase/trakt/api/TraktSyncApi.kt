@@ -11,14 +11,19 @@ import app.moviebase.trakt.model.TraktCollectionItem
 import app.moviebase.trakt.model.TraktFavoriteItem
 import app.moviebase.trakt.model.TraktHistoryItem
 import app.moviebase.trakt.model.TraktLastActivities
+import app.moviebase.trakt.model.TraktList
+import app.moviebase.trakt.model.TraktListItemUpdate
 import app.moviebase.trakt.model.TraktMediaType
 import app.moviebase.trakt.model.TraktPlaybackItem
 import app.moviebase.trakt.model.TraktRatedItem
+import app.moviebase.trakt.model.TraktReorderRequest
+import app.moviebase.trakt.model.TraktReorderResponse
 import app.moviebase.trakt.model.TraktShowProgressItem
 import app.moviebase.trakt.model.TraktSyncItems
 import app.moviebase.trakt.model.TraktSyncResponse
 import app.moviebase.trakt.model.TraktWatchedItem
 import app.moviebase.trakt.model.TraktWatchlistItem
+import app.moviebase.trakt.model.TraktWatchlistUpdate
 import app.moviebase.trakt.model.pathSegment
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -27,6 +32,7 @@ import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
+import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
@@ -396,6 +402,84 @@ class TraktSyncApi(
         page?.let { parameterPage(it) }
         limit?.let { parameterLimit(it) }
     }.bodyPage()
+
+    suspend fun updateWatchlist(update: TraktWatchlistUpdate): TraktList = client.put {
+        endPointSync("watchlist")
+        contentType(ContentType.Application.Json)
+        setBody(update)
+    }.body()
+
+    /**
+     * @param rank list item ids ([TraktWatchlistItem.id]) in the new order.
+     */
+    suspend fun reorderWatchlist(rank: List<Long>): TraktReorderResponse = client.post {
+        endPointSync("watchlist", "reorder")
+        contentType(ContentType.Application.Json)
+        setBody(TraktReorderRequest(rank))
+    }.body()
+
+    suspend fun updateWatchlistItem(
+        listItemId: Long,
+        update: TraktListItemUpdate,
+    ) {
+        client.put {
+            endPointSync("watchlist", listItemId.toString())
+            contentType(ContentType.Application.Json)
+            setBody(update)
+        }
+    }
+
+    /**
+     * @param rank list item ids ([TraktFavoriteItem.id]) in the new order.
+     */
+    suspend fun reorderFavorites(rank: List<Long>): TraktReorderResponse = client.post {
+        endPointSync("favorites", "reorder")
+        contentType(ContentType.Application.Json)
+        setBody(TraktReorderRequest(rank))
+    }.body()
+
+    suspend fun updateFavoriteItem(
+        listItemId: Long,
+        update: TraktListItemUpdate,
+    ) {
+        client.put {
+            endPointSync("favorites", listItemId.toString())
+            contentType(ContentType.Application.Json)
+            setBody(update)
+        }
+    }
+
+    suspend fun getCollectionEpisodes(
+        page: Int = 1,
+        limit: Int = 100,
+        extended: TraktExtended? = null,
+    ): TraktPage<TraktCollectionItem> = client.get {
+        endPointSync("collection", "episodes")
+        parameterPage(page)
+        parameterLimit(limit)
+        extended?.let { parameterExtended(it) }
+    }.bodyPage()
+
+    /**
+     * The whole movie collection as movie id to the time it was collected.
+     */
+    suspend fun getMinimalCollectionMovies(): Map<Int, Instant> = client.get {
+        endPointSync("collection", "minimal", "movies")
+    }.body()
+
+    /**
+     * The whole show collection as show id, season number and episode number to the time it was collected.
+     */
+    suspend fun getMinimalCollectionShows(): Map<Int, Map<Int, Map<Int, Instant>>> = client.get {
+        endPointSync("collection", "minimal", "shows")
+    }.body()
+
+    /**
+     * The whole episode collection as episode id to the time it was collected.
+     */
+    suspend fun getMinimalCollectionEpisodes(): Map<Int, Instant> = client.get {
+        endPointSync("collection", "minimal", "episodes")
+    }.body()
 
     suspend fun getLastActivities(): TraktLastActivities = client.get {
         endPointSync("last_activities")

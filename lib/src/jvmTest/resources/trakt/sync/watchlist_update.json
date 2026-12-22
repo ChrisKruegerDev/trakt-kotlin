@@ -1,0 +1,8 @@
+{
+  "name": "Watchlist",
+  "description": "Next up",
+  "type": "watchlist",
+  "sort_by": "added",
+  "sort_how": "desc",
+  "item_count": 3
+}

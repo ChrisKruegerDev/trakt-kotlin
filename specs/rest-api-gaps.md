@@ -63,7 +63,7 @@ None — a client library; the reader of the result is app code, not a user on a
 - [x] **S4** People updates and show episodes (R4)
 - [x] **S5** Likes, reactions and comment reports (R5)
 - [x] **S6** Progress across shows, collection progress, reset (R6)
-- [ ] **S7** Reorder and edit watchlist and favorites, collected episodes, minimal collection (R7)
+- [x] **S7** Reorder and edit watchlist and favorites, collected episodes, minimal collection (R7)
 - [ ] **S8** Blocking, follow requests, collaborations, dropped shows, list likes and items (R8)
 - [ ] **S9** Tests for the existing methods that have none (R9)
 - [ ] **S10** README and CLAUDE.md (R10)

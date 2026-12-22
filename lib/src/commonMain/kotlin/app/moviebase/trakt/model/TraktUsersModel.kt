@@ -186,6 +186,25 @@ data class TraktReorderRequest(
     @SerialName("rank") val rank: List<Long>,
 )
 
+/**
+ * Changes one entry of the watchlist, favorites or a list; null fields stay as they are.
+ */
+@Serializable
+data class TraktListItemUpdate(
+    @SerialName("notes") val notes: String? = null,
+    @SerialName("rank") val rank: Int? = null,
+)
+
+/**
+ * Changes the watchlist itself; null fields stay as they are.
+ */
+@Serializable
+data class TraktWatchlistUpdate(
+    @SerialName("description") val description: String? = null,
+    @SerialName("sort_by") val sortBy: String? = null,
+    @SerialName("sort_how") val sortHow: String? = null,
+)
+
 @Serializable
 data class TraktReorderResponse(
     @SerialName("updated") val updated: Int = 0,
