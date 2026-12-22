@@ -10,8 +10,11 @@ import app.moviebase.trakt.core.parameterExtended
 import app.moviebase.trakt.core.parameterLimit
 import app.moviebase.trakt.core.parameterPage
 import app.moviebase.trakt.core.parameterStartAt
+import app.moviebase.trakt.model.TraktBlockedUser
 import app.moviebase.trakt.model.TraktCollectionItem
+import app.moviebase.trakt.model.TraktComment
 import app.moviebase.trakt.model.TraktCommentItem
+import app.moviebase.trakt.model.TraktCommentSort
 import app.moviebase.trakt.model.TraktFavoriteItem
 import app.moviebase.trakt.model.TraktFollowRequest
 import app.moviebase.trakt.model.TraktFollowResponse
@@ -20,6 +23,7 @@ import app.moviebase.trakt.model.TraktHiddenSection
 import app.moviebase.trakt.model.TraktHistoryItem
 import app.moviebase.trakt.model.TraktLike
 import app.moviebase.trakt.model.TraktList
+import app.moviebase.trakt.model.TraktListItemUpdate
 import app.moviebase.trakt.model.TraktListMediaType
 import app.moviebase.trakt.model.TraktMediaType
 import app.moviebase.trakt.model.TraktNoteItem
@@ -30,6 +34,7 @@ import app.moviebase.trakt.model.TraktReorderResponse
 import app.moviebase.trakt.model.TraktSyncItems
 import app.moviebase.trakt.model.TraktSyncResponse
 import app.moviebase.trakt.model.TraktUser
+import app.moviebase.trakt.model.TraktUserLike
 import app.moviebase.trakt.model.TraktUserListItem
 import app.moviebase.trakt.model.TraktUserSettings
 import app.moviebase.trakt.model.TraktUserSlug
@@ -148,6 +153,71 @@ class TraktUsersApi(
         contentType(ContentType.Application.Json)
         setBody(TraktReorderRequest(rank))
     }.body()
+
+    suspend fun updateListItem(
+        userSlug: TraktUserSlug = TraktUserSlug.ME,
+        listId: String,
+        listItemId: Long,
+        update: TraktListItemUpdate,
+    ) {
+        client.put {
+            endPointLists(userSlug, listId, listItemId.toString())
+            contentType(ContentType.Application.Json)
+            setBody(update)
+        }
+    }
+
+    /**
+     * Lists of other users this user may edit. Use the list's own [TraktList.user] in further calls.
+     */
+    suspend fun getCollaborations(
+        userSlug: TraktUserSlug = TraktUserSlug.ME,
+        extended: TraktExtended? = null,
+    ): List<TraktList> = client.get {
+        endPointUsers(userSlug, "lists", "collaborations")
+        extended?.let { parameterExtended(it) }
+    }.body()
+
+    suspend fun likeList(
+        userSlug: TraktUserSlug,
+        listId: String,
+    ) {
+        client.post {
+            endPointUsers(userSlug, "lists", listId, "like")
+        }
+    }
+
+    suspend fun unlikeList(
+        userSlug: TraktUserSlug,
+        listId: String,
+    ) {
+        client.delete {
+            endPointUsers(userSlug, "lists", listId, "like")
+        }
+    }
+
+    suspend fun getListLikes(
+        userSlug: TraktUserSlug,
+        listId: String,
+        page: Int = 1,
+        limit: Int = 10,
+    ): TraktPage<TraktUserLike> = client.get {
+        endPointUsers(userSlug, "lists", listId, "likes")
+        parameterPage(page)
+        parameterLimit(limit)
+    }.bodyPage()
+
+    suspend fun getListComments(
+        userSlug: TraktUserSlug,
+        listId: String,
+        sort: TraktCommentSort = TraktCommentSort.NEWEST,
+        page: Int = 1,
+        limit: Int = 10,
+    ): TraktPage<TraktComment> = client.get {
+        endPointUsers(userSlug, "lists", listId, "comments", sort.value)
+        parameterPage(page)
+        parameterLimit(limit)
+    }.bodyPage()
 
     suspend fun reorderLists(
         userSlug: TraktUserSlug = TraktUserSlug.ME,
@@ -343,6 +413,46 @@ class TraktUsersApi(
     suspend fun denyFollowRequest(requestId: Int) = client.delete {
         endPoint("users", "requests", requestId.toString())
     }
+
+    /**
+     * Follow requests the authenticated user sent that are still waiting for approval.
+     */
+    suspend fun getFollowingRequests(
+        extended: TraktExtended? = null,
+    ): List<TraktFollowRequest> = client.get {
+        endPoint("users", "requests", "following")
+        extended?.let { parameterExtended(it) }
+    }.body()
+
+    suspend fun getBlockedUsers(): List<TraktBlockedUser> = client.get {
+        endPoint("users", "blocked")
+    }.body()
+
+    /**
+     * Also removes the user from the followers. Trakt answers 409 when the user is already blocked.
+     */
+    suspend fun block(userSlug: TraktUserSlug) {
+        client.post {
+            endPointUsers(userSlug, "block")
+        }
+    }
+
+    suspend fun unblock(userSlug: TraktUserSlug) {
+        client.delete {
+            endPointUsers(userSlug, "block")
+        }
+    }
+
+    suspend fun getDroppedShows(
+        page: Int = 1,
+        limit: Int = TraktWebConfig.MAX_LIMIT_ITEMS,
+        extended: TraktExtended? = null,
+    ): TraktPage<TraktHiddenItem> = client.get {
+        endPoint("users", "hidden", "dropped")
+        parameterPage(page)
+        parameterLimit(limit)
+        extended?.let { parameterExtended(it) }
+    }.bodyPage()
 
     suspend fun getHiddenItems(
         section: TraktHiddenSection,

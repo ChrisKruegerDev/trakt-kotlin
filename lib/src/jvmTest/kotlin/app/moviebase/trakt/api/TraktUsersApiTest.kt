@@ -3,7 +3,9 @@ package app.moviebase.trakt.api
 import app.moviebase.trakt.TraktWebConfig
 import app.moviebase.trakt.core.NO_CONTENT
 import app.moviebase.trakt.core.mockHttpClient
+import app.moviebase.trakt.model.TraktCommentSort
 import app.moviebase.trakt.model.TraktHiddenSection
+import app.moviebase.trakt.model.TraktListItemUpdate
 import app.moviebase.trakt.model.TraktMediaType
 import app.moviebase.trakt.model.TraktReactionType
 import app.moviebase.trakt.model.TraktUserSlug
@@ -18,6 +20,12 @@ class TraktUsersApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "users/requests/following" to "users/follow_requests.json",
+                    "users/blocked" to "users/blocked.json",
+                    "users/hidden/dropped?page=1&limit=1000" to "users/hidden_dropped.json",
+                    "users/sean/lists/collaborations" to "recorded/user_collaborations.json",
+                    "users/sean/lists/42/likes?page=1&limit=10" to "recorded/list_likes.json",
+                    "users/sean/lists/42/comments/likes?page=1&limit=10" to "comments/replies.json",
                     "users/sean/comments/all/all?page=1&limit=2" to "recorded/user_comments.json",
                     "users/me/comments/reviews/movies?include_replies=true&page=1&limit=10" to "recorded/user_comments.json",
                     "users/reactions/comments?page=1&limit=10" to "users/reacted_comments.json",
@@ -368,5 +376,71 @@ class TraktUsersApiTest {
 
             assertThat(reacted.reaction?.type).isEqualTo(TraktReactionType.BRAVO)
             assertThat(reacted.comment?.id).isEqualTo(402996)
+        }
+
+    @Test
+    fun `it can fetch sent follow requests and blocked users`() =
+        runTest {
+            val blocked = classToTest.getBlockedUsers().single()
+
+            assertThat(classToTest.getFollowingRequests()).isNotEmpty()
+            assertThat(blocked.blockedAt).isEqualTo(Instant.parse("2026-12-01T10:00:00Z"))
+            assertThat(blocked.user?.userName).isNotEmpty()
+        }
+
+    @Test
+    fun `it can fetch dropped shows`() =
+        runTest {
+            val item = classToTest.getDroppedShows().items.single()
+
+            assertThat(item.type).isEqualTo(TraktMediaType.SHOW)
+            assertThat(item.show?.title).isEqualTo("Dexter: Resurrection")
+        }
+
+    @Test
+    fun `it can fetch the lists a user collaborates on`() =
+        runTest {
+            val list = classToTest.getCollaborations(TraktUserSlug("sean")).single()
+
+            assertThat(list.name).isEqualTo("2022 Summer Shows")
+            assertThat(list.user?.ids?.slug).isNotEmpty()
+        }
+
+    @Test
+    fun `it can fetch the likes and comments of a user list`() =
+        runTest {
+            assertThat(classToTest.getListLikes(TraktUserSlug("sean"), "42").items).hasSize(2)
+            assertThat(classToTest.getListComments(TraktUserSlug("sean"), "42", TraktCommentSort.LIKES).items).hasSize(2)
+        }
+
+    @Test
+    fun `it blocks and unblocks a user`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val users = TraktUsersApi(mockHttpClient(mapOf("users/troll/block" to NO_CONTENT), requests))
+
+            users.block(TraktUserSlug("troll"))
+            users.unblock(TraktUserSlug("troll"))
+
+            assertThat(requests).containsExactly("POST users/troll/block", "DELETE users/troll/block").inOrder()
+        }
+
+    @Test
+    fun `it likes a user list and edits a list item`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val users = TraktUsersApi(
+                mockHttpClient(mapOf("users/sean/lists/42/like" to NO_CONTENT, "users/me/lists/42/items/7" to NO_CONTENT), requests),
+            )
+
+            users.likeList(TraktUserSlug("sean"), "42")
+            users.unlikeList(TraktUserSlug("sean"), "42")
+            users.updateListItem(listId = "42", listItemId = 7, update = TraktListItemUpdate(notes = "rewatch", rank = 2))
+
+            assertThat(requests).containsExactly(
+                "POST users/sean/lists/42/like",
+                "DELETE users/sean/lists/42/like",
+                """PUT users/me/lists/42/items/7 {"notes":"rewatch","rank":2}""",
+            ).inOrder()
         }
 }

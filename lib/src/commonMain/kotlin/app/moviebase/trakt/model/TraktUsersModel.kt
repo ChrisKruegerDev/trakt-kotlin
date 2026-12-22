@@ -294,6 +294,12 @@ data class TraktFollowResponse(
 )
 
 @Serializable
+data class TraktBlockedUser(
+    @SerialName("blocked_at") val blockedAt: Instant? = null,
+    @SerialName("user") val user: TraktUser? = null,
+)
+
+@Serializable
 data class TraktFollowRequest(
     @SerialName("id") val id: Int,
     @SerialName("requested_at") val requestedAt: Instant,
