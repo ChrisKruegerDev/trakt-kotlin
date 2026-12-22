@@ -103,3 +103,19 @@ data class TraktPersonShowCrewCredit(
     @SerialName("episode_count") val episodeCount: Int? = null,
     @SerialName("show") val show: TraktShow,
 )
+
+@Serializable
+data class TraktPersonUpdate(
+    @SerialName("updated_at") val updatedAt: Instant? = null,
+    @SerialName("person") val person: TraktPerson? = null,
+)
+
+/**
+ * What a person did in one episode. [jobs] maps a department such as `writing` to the job titles in it.
+ */
+@Serializable
+data class TraktPersonEpisode(
+    @SerialName("characters") val characters: List<String> = emptyList(),
+    @SerialName("jobs") val jobs: Map<String, List<String>> = emptyMap(),
+    @SerialName("episode") val episode: TraktEpisode? = null,
+)

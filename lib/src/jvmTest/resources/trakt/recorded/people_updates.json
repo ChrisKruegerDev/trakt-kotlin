@@ -1,0 +1,26 @@
+[
+  {
+    "updated_at": "2026-12-20T07:32:04.000Z",
+    "person": {
+      "ids": {
+        "imdb": "nm6076246",
+        "slug": "jasmine-akakpo",
+        "tmdb": 2196438,
+        "trakt": 1384999
+      },
+      "name": "Jasmine Akakpo"
+    }
+  },
+  {
+    "updated_at": "2026-12-20T07:32:05.000Z",
+    "person": {
+      "ids": {
+        "imdb": "nm10604760",
+        "slug": "sophia-cleary",
+        "tmdb": 3187563,
+        "trakt": 2365321
+      },
+      "name": "Sophia Cleary"
+    }
+  }
+]

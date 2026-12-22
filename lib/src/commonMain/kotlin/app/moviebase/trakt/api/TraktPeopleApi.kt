@@ -1,14 +1,18 @@
 package app.moviebase.trakt.api
 
 import app.moviebase.trakt.TraktExtended
+import app.moviebase.trakt.core.TraktPage
+import app.moviebase.trakt.core.bodyPage
 import app.moviebase.trakt.core.endPoint
 import app.moviebase.trakt.core.parameterExtended
 import app.moviebase.trakt.core.parameterLimit
 import app.moviebase.trakt.core.parameterPage
 import app.moviebase.trakt.model.TraktList
 import app.moviebase.trakt.model.TraktPerson
+import app.moviebase.trakt.model.TraktPersonEpisode
 import app.moviebase.trakt.model.TraktPersonMovieCredits
 import app.moviebase.trakt.model.TraktPersonShowCredits
+import app.moviebase.trakt.model.TraktPersonUpdate
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
@@ -74,6 +78,44 @@ class TraktPeopleApi(
         parameterPage(page)
         parameterLimit(limit)
     }.body()
+
+    suspend fun getShowEpisodes(
+        personId: String,
+        showId: String,
+        page: Int = 1,
+        limit: Int = 10,
+        extended: TraktExtended? = null,
+    ): TraktPage<TraktPersonEpisode> = client.get {
+        endPointPeople(personId, "shows", showId, "episodes")
+        parameterPage(page)
+        parameterLimit(limit)
+        extended?.let { parameterExtended(it) }
+    }.bodyPage()
+
+    suspend fun getUpdates(
+        startDate: String,
+        page: Int = 1,
+        limit: Int = 10,
+        extended: TraktExtended? = null,
+    ): TraktPage<TraktPersonUpdate> = client.get {
+        endPoint("people", "updates", startDate)
+        parameterPage(page)
+        parameterLimit(limit)
+        extended?.let { parameterExtended(it) }
+    }.bodyPage()
+
+    /**
+     * Trakt ids of all people updated since [startDate], for refreshing a local cache.
+     */
+    suspend fun getUpdatedIds(
+        startDate: String,
+        page: Int = 1,
+        limit: Int = 10,
+    ): TraktPage<Int> = client.get {
+        endPoint("people", "updates", "id", startDate)
+        parameterPage(page)
+        parameterLimit(limit)
+    }.bodyPage()
 
     private fun HttpRequestBuilder.endPointPeople(
         personId: String,

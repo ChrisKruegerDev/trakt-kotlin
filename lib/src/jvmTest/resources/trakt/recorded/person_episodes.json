@@ -1,0 +1,50 @@
+[
+  {
+    "characters": [],
+    "jobs": {
+      "directing": [
+        "Director"
+      ],
+      "production": [
+        "Executive Producer"
+      ],
+      "writing": [
+        "Writer"
+      ]
+    },
+    "episode": {
+      "ids": {
+        "imdb": "tt0959621",
+        "plex": {
+          "guid": "5d9c0fc37b5c2e001e6a7045"
+        },
+        "tmdb": 62085,
+        "tvdb": 349232,
+        "trakt": 73482
+      },
+      "title": "Pilot",
+      "number": 1,
+      "season": 1
+    }
+  },
+  {
+    "characters": [
+      "Walter White"
+    ],
+    "jobs": {},
+    "episode": {
+      "ids": {
+        "imdb": "tt0959621",
+        "plex": {
+          "guid": "5d9c0fc37b5c2e001e6a7045"
+        },
+        "tmdb": 62085,
+        "tvdb": 349232,
+        "trakt": 73482
+      },
+      "title": "Pilot",
+      "number": 1,
+      "season": 1
+    }
+  }
+]
