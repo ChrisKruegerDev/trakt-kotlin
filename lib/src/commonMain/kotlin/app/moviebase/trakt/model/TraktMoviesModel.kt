@@ -23,6 +23,16 @@ data class TraktMovie(
     @SerialName("comment_count") val commentCount: Int? = null,
     @SerialName("language") val language: String? = null,
     @SerialName("genres") val genres: List<String> = emptyList(),
+    @SerialName("original_title") val originalTitle: String? = null,
+    @SerialName("languages") val languages: List<String> = emptyList(),
+    @SerialName("available_translations") val availableTranslations: List<String> = emptyList(),
+    @SerialName("subgenres") val subgenres: List<String> = emptyList(),
+    @SerialName("after_credits") val afterCredits: Boolean? = null,
+    @SerialName("during_credits") val duringCredits: Boolean? = null,
+    @SerialName("updated_at") val updatedAt: Instant? = null,
+    @SerialName("colors") val colors: TraktColors? = null,
+    @SerialName("social_ids") val socialIds: TraktSocialIds? = null,
+    @SerialName("images") val images: TraktMediaImages? = null,
 )
 
 @Serializable
@@ -85,6 +95,7 @@ data class TraktTranslation(
 data class TraktCredits(
     @SerialName("cast") val cast: List<TraktCastMember> = emptyList(),
     @SerialName("crew") val crew: TraktCrewMembers? = null,
+    @SerialName("guest_stars") val guestStars: List<TraktCastMember> = emptyList(),
 )
 
 @Serializable
@@ -92,6 +103,8 @@ data class TraktCastMember(
     @SerialName("character") val character: String? = null,
     @SerialName("characters") val characters: List<String> = emptyList(),
     @SerialName("person") val person: TraktPerson,
+    @SerialName("episode_count") val episodeCount: Int? = null,
+    @SerialName("images") val images: TraktPersonImages? = null,
 )
 
 @Serializable
@@ -107,6 +120,7 @@ data class TraktCrewMembers(
     @SerialName("visual effects") val visualEffects: List<TraktCrewMember> = emptyList(),
     @SerialName("lighting") val lighting: List<TraktCrewMember> = emptyList(),
     @SerialName("editing") val editing: List<TraktCrewMember> = emptyList(),
+    @SerialName("created by") val createdBy: List<TraktCrewMember> = emptyList(),
 )
 
 @Serializable
@@ -114,6 +128,8 @@ data class TraktCrewMember(
     @SerialName("job") val job: String? = null,
     @SerialName("jobs") val jobs: List<String> = emptyList(),
     @SerialName("person") val person: TraktPerson,
+    @SerialName("episode_count") val episodeCount: Int? = null,
+    @SerialName("images") val images: TraktPersonImages? = null,
 )
 
 @Serializable

@@ -4,6 +4,7 @@ import app.moviebase.trakt.TraktExtended
 import app.moviebase.trakt.core.NO_CONTENT
 import app.moviebase.trakt.core.mockHttpClient
 import app.moviebase.trakt.model.TraktCommentSort
+import app.moviebase.trakt.model.TraktEpisodeType
 import app.moviebase.trakt.model.TraktHiddenSection
 import app.moviebase.trakt.model.TraktIdType
 import app.moviebase.trakt.model.TraktMediaType
@@ -40,6 +41,9 @@ class TraktRecordedSessionTest {
                     "movies/anticipated?page=1&limit=10" to "recorded/movies_anticipated.json",
                     "recommendations/movies?page=1&limit=100" to "recorded/recommendations_movies.json",
                     "comments/1035361/replies" to "recorded/comment_replies.json",
+                    "people/bryan-cranston?extended=full" to "recorded/person_full.json",
+                    "shows/silo/people?extended=full" to "recorded/show_people_full.json",
+                    "recommendations/shows?page=1&limit=100" to "recorded/account/recommendations_shows.json",
                 ),
         )
 
@@ -206,5 +210,77 @@ class TraktRecordedSessionTest {
 
             assertThat(reply.id).isEqualTo(1048002)
             assertThat(reply.parentId).isEqualTo(1035361)
+        }
+
+    @Test
+    fun `it decodes the images and details of movies and shows`() =
+        runTest {
+            val movie = TraktRecommendationsApi(client).getMovies(page = 1, limit = 100).first()
+            val show = TraktRecommendationsApi(client).getShows(page = 1, limit = 100).first()
+
+            assertThat(movie.images?.poster)
+                .containsExactly("media.trakt.tv/images/movies/000/293/990/posters/medium/61ceb0624b.jpg.webp")
+            assertThat(movie.images?.clearart).hasSize(1)
+            assertThat(movie.colors?.poster).containsExactly("#F1E8E6", "#6D365B").inOrder()
+            assertThat(movie.socialIds?.instagram).isEqualTo("guardiansofthegalaxy")
+            assertThat(show.images?.logo)
+                .containsExactly("media.trakt.tv/images/shows/000/048/562/logos/medium/bf0af8ff52.png.webp")
+            assertThat(show.lastAired).isNotNull()
+        }
+
+    @Test
+    fun `it decodes season images and keeps missing artwork empty`() =
+        runTest {
+            val (specials, first) = TraktSeasonsApi(client).getSummary("35953", TraktExtended.FULL)
+
+            assertThat(specials.images?.poster).isEmpty()
+            assertThat(first.images?.poster)
+                .containsExactly("media.trakt.tv/images/seasons/000/047/792/posters/medium/4f1a02eecf.jpg.webp")
+            assertThat(first.totalRuntime).isEqualTo(1680)
+        }
+
+    @Test
+    fun `it decodes the episode screenshot and type`() =
+        runTest {
+            val episode = TraktEpisodesApi(client).getSummary("180770", 1, 1)
+
+            assertThat(episode.images?.screenshot)
+                .containsExactly("media.trakt.tv/images/episodes/005/165/667/screenshots/medium/e035db5f06.jpg.webp")
+            assertThat(episode.episodeType).isEqualTo(TraktEpisodeType.SERIES_PREMIERE)
+            assertThat(episode.ids?.plex?.guid).isEqualTo("61b180696bfb4feb48515e2c")
+        }
+
+    @Test
+    fun `it decodes a person with images`() =
+        runTest {
+            val person = TraktPeopleApi(client).getSummary("bryan-cranston", TraktExtended.FULL)
+
+            assertThat(person.images?.headshot).containsExactly("media.trakt.tv/people/297737/medium/headshot.webp")
+            assertThat(person.images?.fanart).containsExactly("media.trakt.tv/people/297737/medium/fanart.webp")
+            assertThat(person.knownForDepartment).isEqualTo("acting")
+            assertThat(person.socialIds?.wikidata).isEqualTo("Q23547")
+        }
+
+    @Test
+    fun `it decodes cast images and the creators of a show`() =
+        runTest {
+            val credits = TraktShowsApi(client).getPeople("silo", TraktExtended.FULL)
+
+            assertThat(credits.cast.single().images?.headshot)
+                .containsExactly("media.trakt.tv/people/447271/medium/headshot.webp")
+            assertThat(credits.cast.single().episodeCount).isEqualTo(30)
+            assertThat(credits.crew?.createdBy).hasSize(1)
+        }
+
+    @Test
+    fun `it decodes an official list whose owner has no slug`() =
+        runTest {
+            val listClient = mockHttpClient(mapOf("lists/trending?page=1&limit=10" to "recorded/lists_trending_official.json"))
+
+            val list = TraktListsApi(listClient).getTrending(page = 1, limit = 10).single().list
+
+            assertThat(list?.type).isEqualTo("official")
+            assertThat(list?.user?.ids?.slug).isNull()
+            assertThat(list?.images?.posters).isNotEmpty()
         }
 }

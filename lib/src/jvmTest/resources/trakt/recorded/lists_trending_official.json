@@ -1,0 +1,59 @@
+[
+  {
+    "like_count": 46,
+    "comment_count": 0,
+    "list": {
+      "name": "IMDB: Top Rated Movies",
+      "description": "Top 250 movies, as rated by regular IMDB voters. List updated daily.",
+      "privacy": "public",
+      "share_link": "",
+      "type": "official",
+      "display_numbers": true,
+      "allow_comments": true,
+      "sort_by": "rank",
+      "sort_how": "asc",
+      "created_at": "2016-04-11T20:13:18.000Z",
+      "updated_at": "2026-12-22T09:12:34.000Z",
+      "item_count": 250,
+      "total_runtime": 32861,
+      "comment_count": 6,
+      "likes": 6530,
+      "ids": {
+        "slug": "imdb-top-rated-movies",
+        "trakt": 2142753
+      },
+      "images": {
+        "posters": [
+          "media.trakt.tv/movies/7/medium/poster.webp",
+          "media.trakt.tv/movies/8/medium/poster.webp",
+          "media.trakt.tv/movies/9/medium/poster.webp",
+          "media.trakt.tv/movies/10/medium/poster.webp",
+          "media.trakt.tv/movies/11/medium/poster.webp",
+          "media.trakt.tv/movies/15/medium/poster.webp",
+          "media.trakt.tv/movies/18/medium/poster.webp",
+          "media.trakt.tv/movies/19/medium/poster.webp",
+          "media.trakt.tv/movies/23/medium/poster.webp",
+          "media.trakt.tv/movies/27/medium/poster.webp"
+        ]
+      },
+      "user": {
+        "username": "Trakt",
+        "private": false,
+        "deleted": false,
+        "name": null,
+        "vip": false,
+        "vip_ep": false,
+        "director": false,
+        "ids": {
+          "slug": null,
+          "trakt": 0
+        },
+        "images": {
+          "avatar": {
+            "full": "https://app.trakt.tv/email/brand/mark-violet-disc.svg"
+          }
+        }
+      }
+    }
+  }
+]

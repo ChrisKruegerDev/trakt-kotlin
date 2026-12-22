@@ -97,6 +97,15 @@ val trakt = Trakt("clientId")
 val traktShow = trakt.shows.getSummary(traktSlug = "vikings")
 ```
 
+### Images
+Movies, shows, seasons, episodes and people carry `images` when you request `TraktExtended.FULL`.
+Trakt returns the URLs without a scheme and blocks hotlinking, so prepend `https://` and cache the files.
+
+```kotlin
+val movie = trakt.movies.getSummary("tron-legacy-2010", TraktExtended.FULL)
+val posterUrl = movie.images?.poster?.firstOrNull()?.let { "https://$it" }
+```
+
 ### Ratings
 `getRating` returns Trakt's own score. Passing `TraktExtended.ALL` adds the external sources —
 TMDB, IMDb, Metascore, Rotten Tomatoes, Letterboxd and MyAnimeList — each with its own `rating`,

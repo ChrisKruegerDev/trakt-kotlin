@@ -19,12 +19,14 @@ data class TraktCertifications(
 data class TraktGenre(
     @SerialName("name") val name: String,
     @SerialName("slug") val slug: String,
+    @SerialName("subgenres") val subgenres: List<TraktGenre> = emptyList(),
 )
 
 @Serializable
 data class TraktNetwork(
     @SerialName("name") val name: String,
     @SerialName("ids") val ids: TraktNetworkIds? = null,
+    @SerialName("country") val country: String? = null,
 )
 
 @Serializable

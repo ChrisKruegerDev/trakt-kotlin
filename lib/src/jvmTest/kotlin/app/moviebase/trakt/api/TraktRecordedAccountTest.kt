@@ -32,6 +32,8 @@ class TraktRecordedAccountTest {
 
             assertThat(settings.user.userName).isEqualTo("chrisbln_cac11e")
             assertThat(settings.account).isNotNull()
+            assertThat(settings.limits?.list?.count).isEqualTo(5)
+            assertThat(settings.permissions?.commenting).isTrue()
         }
 
     @Test
@@ -76,6 +78,7 @@ class TraktRecordedAccountTest {
             assertThat(watchedShows.first().show).isNotNull()
             assertThat(collectionMovies.first().movie).isNotNull()
             assertThat(collectionShows.first().show).isNotNull()
+            assertThat(collectionShows.first().seasons.first().episodes?.first()?.collectedAt).isNotNull()
             assertThat(favoriteMovies.first().movie).isNotNull()
             assertThat(favoriteShows.first().show).isNotNull()
         }

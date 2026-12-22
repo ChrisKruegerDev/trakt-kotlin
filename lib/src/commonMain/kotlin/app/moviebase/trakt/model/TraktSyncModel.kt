@@ -111,6 +111,7 @@ data class TraktLastActivities(
     @SerialName("account") val account: TraktAccountActivities? = null,
     @SerialName("saved_filters") val savedFilters: TraktSavedFiltersActivities? = null,
     @SerialName("notes") val notes: TraktNotesActivities? = null,
+    @SerialName("collaborations") val collaborations: TraktCollaborationActivities? = null,
 )
 
 @Serializable
@@ -144,6 +145,7 @@ data class TraktShowActivities(
     @SerialName("recommendations_at") val recommendationsAt: Instant? = null,
     @SerialName("commented_at") val commentedAt: Instant? = null,
     @SerialName("hidden_at") val hiddenAt: Instant? = null,
+    @SerialName("dropped_at") val droppedAt: Instant? = null,
 )
 
 @Serializable
@@ -158,6 +160,7 @@ data class TraktSeasonActivities(
 data class TraktCommentActivities(
     @SerialName("liked_at") val likedAt: Instant? = null,
     @SerialName("blocked_at") val blockedAt: Instant? = null,
+    @SerialName("reacted_at") val reactedAt: Instant? = null,
 )
 
 @Serializable
@@ -165,6 +168,7 @@ data class TraktListActivities(
     @SerialName("liked_at") val likedAt: Instant? = null,
     @SerialName("updated_at") val updatedAt: Instant? = null,
     @SerialName("commented_at") val commentedAt: Instant? = null,
+    @SerialName("reacted_at") val reactedAt: Instant? = null,
 )
 
 @Serializable
@@ -205,4 +209,9 @@ data class TraktPlaybackItem(
     @SerialName("movie") val movie: TraktMovie? = null,
     @SerialName("episode") val episode: TraktEpisode? = null,
     @SerialName("show") val show: TraktShow? = null,
+)
+
+@Serializable
+data class TraktCollaborationActivities(
+    @SerialName("updated_at") val updatedAt: Instant? = null,
 )

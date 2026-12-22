@@ -1,0 +1,154 @@
+{
+  "cast": [
+    {
+      "character": "Juliette Nichols",
+      "characters": [
+        "Juliette Nichols"
+      ],
+      "person": {
+        "ids": {
+          "imdb": "nm0272581",
+          "slug": "rebecca-ferguson",
+          "tmdb": 933238,
+          "trakt": 447271
+        },
+        "name": "Rebecca Ferguson",
+        "death": null,
+        "gender": "female",
+        "height": 165,
+        "images": {
+          "fanart": [
+            "media.trakt.tv/people/447271/medium/fanart.webp"
+          ],
+          "headshot": [
+            "media.trakt.tv/people/447271/medium/headshot.webp"
+          ]
+        },
+        "summary": "Rebecca Ferguson is a Swedish actress known for her roles in Dune, Silo, and Mission: Impossible - Fallout. She has received multiple awards and nominations for her work.",
+        "birthday": "1983-10-19",
+        "homepage": null,
+        "biography": "Rebecca Ferguson is a Swedish actress who gained international prominence with her portrayal of Elizabeth Woodville in the British drama series The White Queen. She is widely recognized for her roles as MI6 agent Ilsa Faust in the Mission: Impossible franchise, appearing in Rogue Nation, Fallout, and Dead Reckoning Part One. Ferguson also stars as Lady Jessica in Denis Villeneuve's science fiction films Dune and Dune: Part Two. Her career began in Swedish television with the soap opera Nya tider, and she later made her feature film debut in Drowning Ghost. Ferguson has received accolades including a Saturn Award and has been nominated for a Golden Globe, earning her significant recognition in American cinema.",
+        "birthplace": "Stockholm, Sweden",
+        "social_ids": {
+          "tiktok": null,
+          "twitter": null,
+          "youtube": null,
+          "facebook": null,
+          "wikidata": "Q4947838",
+          "instagram": "rebecca_ferguson",
+          "wikipedia": "Rebecca_Ferguson",
+          "wikipedia_language": "en"
+        },
+        "updated_at": "2026-11-29T09:56:11.000Z",
+        "known_for_department": "acting"
+      },
+      "images": {
+        "headshot": [
+          "media.trakt.tv/people/447271/medium/headshot.webp"
+        ]
+      },
+      "episode_count": 30,
+      "order": 0
+    }
+  ],
+  "crew": {
+    "created by": [
+      {
+        "job": "Creator",
+        "jobs": [
+          "Creator"
+        ],
+        "person": {
+          "ids": {
+            "imdb": "nm0003662",
+            "slug": "graham-yost",
+            "tmdb": 21206,
+            "trakt": 14068
+          },
+          "name": "Graham Yost",
+          "death": null,
+          "gender": "male",
+          "height": null,
+          "images": {
+            "fanart": [],
+            "headshot": [
+              "media.trakt.tv/people/14068/medium/headshot.webp"
+            ]
+          },
+          "summary": "Canadian screenwriter Graham Yost is best known for the film Speed and the TV series Justified and Silo. He won multiple Emmy Awards for his work on miniseries like The Pacific and Band of Brothers.",
+          "birthday": "1959-09-05",
+          "homepage": null,
+          "biography": "Canadian screenwriter Graham Yost, born in Etobicoke, Ontario, is the son of television personality Elwy Yost. After graduating from the University of Toronto, he began his career writing for the TV sitcom Herman's Head and the HBO miniseries Band of Brothers. He gained recognition for the film Speed and later created the FX series Justified. Yost also served as an executive producer on shows such as The Americans and Silo. His acclaimed work has earned him multiple Emmy Awards for miniseries including The Pacific and Band of Brothers.",
+          "birthplace": "Etobicoke, Greater Toronto, Ontario, Canada",
+          "social_ids": {
+            "tiktok": null,
+            "twitter": null,
+            "youtube": null,
+            "facebook": null,
+            "wikidata": "Q2712978",
+            "instagram": null,
+            "wikipedia": "Graham_Yost",
+            "wikipedia_language": "en"
+          },
+          "updated_at": "2026-07-05T08:14:11.000Z",
+          "known_for_department": "writing"
+        },
+        "images": {
+          "headshot": [
+            "media.trakt.tv/people/14068/medium/headshot.webp"
+          ]
+        },
+        "episode_count": 30
+      }
+    ],
+    "writing": [
+      {
+        "job": "Executive Story Editor",
+        "jobs": [
+          "Executive Story Editor"
+        ],
+        "person": {
+          "ids": {
+            "imdb": "nm1108910",
+            "slug": "jenny-dearmitt-stran",
+            "tmdb": 1351202,
+            "trakt": 213051
+          },
+          "name": "Jenny DeArmitt-Stran",
+          "death": null,
+          "gender": "female",
+          "height": null,
+          "images": {
+            "fanart": [],
+            "headshot": [
+              "media.trakt.tv/people/213051/medium/headshot.webp"
+            ]
+          },
+          "summary": null,
+          "birthday": "1978-06-19",
+          "homepage": null,
+          "biography": null,
+          "birthplace": null,
+          "social_ids": {
+            "tiktok": null,
+            "twitter": null,
+            "youtube": null,
+            "facebook": null,
+            "wikidata": null,
+            "instagram": null,
+            "wikipedia": null,
+            "wikipedia_language": null
+          },
+          "updated_at": "2026-09-11T08:02:00.000Z",
+          "known_for_department": "writing"
+        },
+        "images": {
+          "headshot": [
+            "media.trakt.tv/people/213051/medium/headshot.webp"
+          ]
+        },
+        "episode_count": 30
+      }
+    ]
+  }
+}

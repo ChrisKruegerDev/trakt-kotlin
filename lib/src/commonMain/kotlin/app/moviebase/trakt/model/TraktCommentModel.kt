@@ -40,6 +40,7 @@ data class TraktComment(
     @SerialName("show") val show: TraktShow? = null,
     @SerialName("episode") val episode: TraktEpisode? = null,
     @SerialName("season") val season: TraktSeason? = null,
+    @SerialName("gif") val gif: TraktCommentGif? = null,
 ) {
     val displayUserName get() = user?.name ?: user?.userName
     val imagePath get() = user?.imagePath
@@ -54,4 +55,10 @@ data class TraktCommentUserStats(
     @SerialName("rating") val rating: Int? = null,
     @SerialName("play_count") val playCount: Int = 0,
     @SerialName("completed_count") val completedCount: Int = 0,
+)
+
+@Serializable
+data class TraktCommentGif(
+    @SerialName("url") val url: String? = null,
+    @SerialName("slug") val slug: String? = null,
 )

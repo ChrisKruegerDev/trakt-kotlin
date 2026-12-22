@@ -19,6 +19,10 @@ value class TraktUserSlug(
 data class TraktUserSettings(
     @SerialName("user") val user: TraktUser,
     @SerialName("account") val account: TraktAccount,
+    @SerialName("permissions") val permissions: TraktUserPermissions? = null,
+    @SerialName("connections") val connections: TraktUserConnections? = null,
+    @SerialName("sharing_text") val sharingText: TraktSharingText? = null,
+    @SerialName("limits") val limits: TraktUserLimits? = null,
 )
 
 /**
@@ -43,6 +47,14 @@ data class TraktUser(
     @SerialName("vip_years") val vipYears: Int = 0,
     @SerialName("vip_cover_image") val vipCoverImage: String? = null,
     @SerialName("images") val images: TraktUserImage? = null,
+    @SerialName("deleted") val deleted: Boolean = false,
+    @SerialName("email") val email: String? = null,
+    @SerialName("dob") val dob: String? = null,
+    @SerialName("vip_veteran_since") val vipVeteranSince: Instant? = null,
+    @SerialName("vip_veteran_years") val vipVeteranYears: Int? = null,
+    @SerialName("vip_veteran_tier") val vipVeteranTier: Int? = null,
+    @SerialName("vip_veteran_title") val vipVeteranTitle: String? = null,
+    @SerialName("vip_grace_ends_at") val vipGraceEndsAt: Instant? = null,
 ) {
     val imagePath get() = images?.avatar?.full
     val userId get() = ids?.slug
@@ -52,6 +64,10 @@ data class TraktUser(
 data class TraktAccount(
     @SerialName("timezone") val timezone: String? = null,
     @SerialName("cover_image") val coverImage: String? = null,
+    @SerialName("date_format") val dateFormat: String? = null,
+    @SerialName("time_24hr") val time24Hr: Boolean? = null,
+    @SerialName("share_code") val shareCode: String? = null,
+    @SerialName("display_ads") val displayAds: Boolean? = null,
 )
 
 /**
@@ -65,6 +81,11 @@ data class TraktUserStats(
     @SerialName("episodes") val episodes: TraktEpisodeStats = TraktEpisodeStats(),
     @SerialName("network") val network: TraktNetworkStats = TraktNetworkStats(),
     @SerialName("ratings") val ratings: TraktRatingStats = TraktRatingStats(),
+    @SerialName("progress") val progress: TraktProgressCounts? = null,
+    @SerialName("lists") val lists: Int? = null,
+    @SerialName("list_comments") val listComments: Int? = null,
+    @SerialName("total_minutes") val totalMinutes: Int? = null,
+    @SerialName("total_plays") val totalPlays: Int? = null,
 )
 
 @Serializable
@@ -116,7 +137,8 @@ data class TraktRatingStats(
 
 @Serializable
 data class TraktUserIds(
-    @SerialName("slug") val slug: String,
+    /** Null for the owner of an official Trakt list. */
+    @SerialName("slug") val slug: String? = null,
     @SerialName("trakt") val trakt: Int? = null,
     @SerialName("uuid") val uuid: String? = null,
 )
@@ -137,6 +159,20 @@ data class TraktList(
     @SerialName("ids") val ids: TraktListIds? = null,
     @SerialName("privacy") val privacy: TraktListPrivacy? = null,
     @SerialName("updated_at") val updatedAt: Instant? = null,
+    @SerialName("description") val description: String? = null,
+    @SerialName("share_link") val shareLink: String? = null,
+    @SerialName("type") val type: String? = null,
+    @SerialName("display_numbers") val displayNumbers: Boolean? = null,
+    @SerialName("allow_comments") val allowComments: Boolean? = null,
+    @SerialName("sort_by") val sortBy: String? = null,
+    @SerialName("sort_how") val sortHow: String? = null,
+    @SerialName("created_at") val createdAt: Instant? = null,
+    @SerialName("item_count") val itemCount: Int? = null,
+    @SerialName("total_runtime") val totalRuntime: Int? = null,
+    @SerialName("comment_count") val commentCount: Int? = null,
+    @SerialName("likes") val likes: Int? = null,
+    @SerialName("user") val user: TraktUser? = null,
+    @SerialName("images") val images: TraktListImages? = null,
 )
 
 @Serializable
@@ -223,6 +259,7 @@ data class TraktUserListItem(
     @SerialName("season") val season: TraktSeason? = null,
     @SerialName("episode") val episode: TraktEpisode? = null,
     @SerialName("person") val person: TraktPerson? = null,
+    @SerialName("notes") val notes: String? = null,
 )
 
 @Serializable
@@ -307,6 +344,8 @@ data class TraktCollectionItem(
     @SerialName("movie") override val movie: TraktMovie? = null,
     @SerialName("show") override val show: TraktShow? = null,
     @SerialName("seasons") val seasons: List<TraktSeason> = emptyList(),
+    @SerialName("updated_at") val updatedAt: Instant? = null,
+    @SerialName("episode") val episode: TraktEpisode? = null,
 ) : TraktMediaItem
 
 /**
@@ -375,6 +414,7 @@ data class TraktHiddenItem(
     @SerialName("movie") override val movie: TraktMovie? = null,
     @SerialName("show") override val show: TraktShow? = null,
     @SerialName("season") val season: TraktSeason? = null,
+    @SerialName("user") val user: TraktUser? = null,
 ) : TraktMediaItem
 
 /**
@@ -405,3 +445,61 @@ data class TraktCommentItem(
     @SerialName("list") val list: TraktList? = null,
     @SerialName("comment") val comment: TraktComment? = null,
 ) : TraktMediaItem
+
+@Serializable
+data class TraktUserPermissions(
+    @SerialName("commenting") val commenting: Boolean = false,
+    @SerialName("liking") val liking: Boolean = false,
+    @SerialName("following") val following: Boolean = false,
+)
+
+@Serializable
+data class TraktUserConnections(
+    @SerialName("facebook") val facebook: Boolean = false,
+    @SerialName("twitter") val twitter: Boolean = false,
+    @SerialName("mastodon") val mastodon: Boolean = false,
+    @SerialName("google") val google: Boolean = false,
+    @SerialName("tumblr") val tumblr: Boolean = false,
+    @SerialName("medium") val medium: Boolean = false,
+    @SerialName("slack") val slack: Boolean = false,
+    @SerialName("apple") val apple: Boolean = false,
+    @SerialName("dropbox") val dropbox: Boolean = false,
+    @SerialName("microsoft") val microsoft: Boolean = false,
+)
+
+@Serializable
+data class TraktSharingText(
+    @SerialName("watching") val watching: String? = null,
+    @SerialName("watched") val watched: String? = null,
+    @SerialName("rated") val rated: String? = null,
+)
+
+/** What the user's plan allows. VIP raises these limits. */
+@Serializable
+data class TraktUserLimits(
+    @SerialName("list") val list: TraktLimit? = null,
+    @SerialName("watchlist") val watchlist: TraktLimit? = null,
+    @SerialName("favorites") val favorites: TraktLimit? = null,
+    @SerialName("collection") val collection: TraktLimit? = null,
+    @SerialName("notes") val notes: TraktLimit? = null,
+    @SerialName("recommendations") val recommendations: TraktLimit? = null,
+    @SerialName("saved_filters") val savedFilters: TraktLimit? = null,
+    @SerialName("search") val search: TraktLimit? = null,
+    @SerialName("streaming") val streaming: TraktLimit? = null,
+)
+
+/** Each limit sets only the counts that apply to it. */
+@Serializable
+data class TraktLimit(
+    @SerialName("count") val count: Int? = null,
+    @SerialName("item_count") val itemCount: Int? = null,
+    @SerialName("recent_count") val recentCount: Int? = null,
+    @SerialName("connection_count") val connectionCount: Int? = null,
+)
+
+@Serializable
+data class TraktProgressCounts(
+    @SerialName("started") val started: Int = 0,
+    @SerialName("finished") val finished: Int = 0,
+    @SerialName("dropped") val dropped: Int = 0,
+)

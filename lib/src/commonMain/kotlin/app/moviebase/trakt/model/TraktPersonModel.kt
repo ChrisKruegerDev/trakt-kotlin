@@ -1,5 +1,6 @@
 package app.moviebase.trakt.model
 
+import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -13,6 +14,13 @@ data class TraktPerson(
     @SerialName("death") val death: LocalDate? = null,
     @SerialName("birthplace") val birthplace: String? = null,
     @SerialName("homepage") val homepage: String? = null,
+    @SerialName("gender") val gender: String? = null,
+    @SerialName("known_for_department") val knownForDepartment: String? = null,
+    @SerialName("height") val height: Float? = null,
+    @SerialName("summary") val summary: String? = null,
+    @SerialName("updated_at") val updatedAt: Instant? = null,
+    @SerialName("social_ids") val socialIds: TraktSocialIds? = null,
+    @SerialName("images") val images: TraktPersonImages? = null,
 )
 
 /**
@@ -44,6 +52,7 @@ data class TraktPersonMovieCrewCredits(
     @SerialName("visual effects") val visualEffects: List<TraktPersonMovieCrewCredit> = emptyList(),
     @SerialName("lighting") val lighting: List<TraktPersonMovieCrewCredit> = emptyList(),
     @SerialName("editing") val editing: List<TraktPersonMovieCrewCredit> = emptyList(),
+    @SerialName("created by") val createdBy: List<TraktPersonMovieCrewCredit> = emptyList(),
 )
 
 @Serializable
@@ -84,6 +93,7 @@ data class TraktPersonShowCrewCredits(
     @SerialName("visual effects") val visualEffects: List<TraktPersonShowCrewCredit> = emptyList(),
     @SerialName("lighting") val lighting: List<TraktPersonShowCrewCredit> = emptyList(),
     @SerialName("editing") val editing: List<TraktPersonShowCrewCredit> = emptyList(),
+    @SerialName("created by") val createdBy: List<TraktPersonShowCrewCredit> = emptyList(),
 )
 
 @Serializable

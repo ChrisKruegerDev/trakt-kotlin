@@ -83,4 +83,5 @@ data class TraktStats(
     @SerialName("lists") val lists: Int = 0,
     @SerialName("votes") val votes: Int = 0,
     @SerialName("favorited") val favorited: Int = 0,
+    @SerialName("recommended") val recommended: Int = 0,
 )

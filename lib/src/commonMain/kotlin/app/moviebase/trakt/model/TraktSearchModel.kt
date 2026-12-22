@@ -10,6 +10,7 @@ data class TraktSearchResult(
     val movie: TraktMovie? = null,
     val show: TraktShow? = null,
     val episode: TraktEpisode? = null,
+    @SerialName("score") val score: Double? = null,
 ) {
     val ids: TraktItemIds?
         get() =

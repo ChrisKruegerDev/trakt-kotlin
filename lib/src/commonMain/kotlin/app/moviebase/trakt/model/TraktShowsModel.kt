@@ -22,6 +22,21 @@ data class TraktShow(
     @SerialName("status") val status: TraktShowStatus? = null,
     @SerialName("airs") val airs: TraktAirs? = null,
     @SerialName("genres") val genres: List<String> = emptyList(),
+    @SerialName("tagline") val tagline: String? = null,
+    @SerialName("trailer") val trailer: String? = null,
+    @SerialName("language") val language: String? = null,
+    @SerialName("original_title") val originalTitle: String? = null,
+    @SerialName("languages") val languages: List<String> = emptyList(),
+    @SerialName("available_translations") val availableTranslations: List<String> = emptyList(),
+    @SerialName("subgenres") val subgenres: List<String> = emptyList(),
+    @SerialName("comment_count") val commentCount: Int? = null,
+    @SerialName("last_aired") val lastAired: Instant? = null,
+    @SerialName("ending") val ending: String? = null,
+    @SerialName("total_runtime") val totalRuntime: Int? = null,
+    @SerialName("updated_at") val updatedAt: Instant? = null,
+    @SerialName("colors") val colors: TraktColors? = null,
+    @SerialName("social_ids") val socialIds: TraktSocialIds? = null,
+    @SerialName("images") val images: TraktMediaImages? = null,
 )
 
 @Serializable
@@ -38,11 +53,20 @@ enum class TraktShowStatus(
     @SerialName("returning series")
     RETURNING_SERIES("returning series"),
 
+    @SerialName("continuing")
+    CONTINUING("continuing"),
+
     @SerialName("in production")
     IN_PRODUCTION("in production"),
 
     @SerialName("planned")
     PLANNED("planned"),
+
+    @SerialName("upcoming")
+    UPCOMING("upcoming"),
+
+    @SerialName("pilot")
+    PILOT("pilot"),
 
     @SerialName("canceled")
     CANCELED("canceled"),
@@ -94,6 +118,7 @@ data class TraktShowProgress(
     @SerialName("hidden_seasons") val hiddenSeasons: List<TraktSeason> = emptyList(),
     @SerialName("next_episode") val nextEpisode: TraktEpisode? = null,
     @SerialName("last_episode") val lastEpisode: TraktEpisode? = null,
+    @SerialName("stats") val stats: TraktProgressStats? = null,
 )
 
 @Serializable
@@ -103,6 +128,7 @@ data class TraktSeasonProgress(
     @SerialName("aired") val aired: Int = 0,
     @SerialName("completed") val completed: Int = 0,
     @SerialName("episodes") val episodes: List<TraktEpisodeProgress> = emptyList(),
+    @SerialName("stats") val stats: TraktProgressStats? = null,
 )
 
 @Serializable
@@ -110,4 +136,12 @@ data class TraktEpisodeProgress(
     @SerialName("number") val number: Int,
     @SerialName("completed") val completed: Boolean = false,
     @SerialName("last_watched_at") val lastWatchedAt: Instant? = null,
+    @SerialName("stats") val stats: TraktProgressStats? = null,
+)
+
+@Serializable
+data class TraktProgressStats(
+    @SerialName("play_count") val playCount: Int = 0,
+    @SerialName("minutes_watched") val minutesWatched: Int = 0,
+    @SerialName("minutes_left") val minutesLeft: Int? = null,
 )

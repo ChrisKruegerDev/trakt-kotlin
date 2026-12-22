@@ -18,4 +18,7 @@ data class TraktSeason(
     @SerialName("first_aired") val firstAired: Instant? = null,
     @SerialName("updated_at") val updatedAt: Instant? = null,
     @SerialName("episodes") val episodes: List<TraktEpisode>? = null,
+    @SerialName("original_title") val originalTitle: String? = null,
+    @SerialName("total_runtime") val totalRuntime: Int? = null,
+    @SerialName("images") val images: TraktSeasonImages? = null,
 )
