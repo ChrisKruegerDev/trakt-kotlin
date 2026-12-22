@@ -4,6 +4,7 @@ import app.moviebase.trakt.TraktWebConfig
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.client.engine.mock.toByteArray
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.http.ContentType
@@ -16,7 +17,13 @@ import java.io.File
 
 const val NO_CONTENT = ""
 
-fun mockHttpClient(responses: Map<String, String>) =
+/**
+ * [requests] collects every call as `METHOD path body`.
+ */
+fun mockHttpClient(
+    responses: Map<String, String>,
+    requests: MutableList<String> = mutableListOf(),
+) =
     HttpClient(MockEngine) {
         val jsonFiles = mutableMapOf<String, String>()
         responses.entries.forEach {
@@ -39,6 +46,8 @@ fun mockHttpClient(responses: Map<String, String>) =
         engine {
             addHandler { request ->
                 val url = request.url.toString().decodeURLPart()
+                val body = request.body.toByteArray().decodeToString()
+                requests += "${request.method.value} ${url.removePrefix("https://api.trakt.tv/")} $body".trim()
 
                 val fileName = jsonFiles[url] ?: error("Unhandled url $url")
                 if (fileName == NO_CONTENT) return@addHandler respond(content = "", status = HttpStatusCode.NoContent)

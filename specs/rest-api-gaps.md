@@ -61,7 +61,7 @@ None — a client library; the reader of the result is app code, not a user on a
 - [x] **S2** Title extras: videos, sentiments, favorited, updated ids, chart periods, season info (R2)
 - [x] **S3** People and list search, exact search, `TraktMediaApi`, media calendars (R3)
 - [x] **S4** People updates and show episodes (R4)
-- [ ] **S5** Likes, reactions and comment reports (R5)
+- [x] **S5** Likes, reactions and comment reports (R5)
 - [ ] **S6** Progress across shows, collection progress, reset (R6)
 - [ ] **S7** Reorder and edit watchlist and favorites, collected episodes, minimal collection (R7)
 - [ ] **S8** Blocking, follow requests, collaborations, dropped shows, list likes and items (R8)

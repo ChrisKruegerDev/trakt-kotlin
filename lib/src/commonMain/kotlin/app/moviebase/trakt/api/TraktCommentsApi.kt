@@ -1,12 +1,21 @@
 package app.moviebase.trakt.api
 
+import app.moviebase.trakt.TraktExtended
+import app.moviebase.trakt.core.TraktPage
+import app.moviebase.trakt.core.bodyPage
 import app.moviebase.trakt.core.endPoint
+import app.moviebase.trakt.core.parameterExtended
 import app.moviebase.trakt.core.parameterLimit
 import app.moviebase.trakt.core.parameterPage
 import app.moviebase.trakt.model.TraktComment
 import app.moviebase.trakt.model.TraktCommentItem
+import app.moviebase.trakt.model.TraktCommentReaction
+import app.moviebase.trakt.model.TraktCommentReport
 import app.moviebase.trakt.model.TraktMediaType
 import app.moviebase.trakt.model.TraktPostComment
+import app.moviebase.trakt.model.TraktReactionSummary
+import app.moviebase.trakt.model.TraktReactionType
+import app.moviebase.trakt.model.TraktUserLike
 import app.moviebase.trakt.model.pathSegment
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -74,6 +83,61 @@ class TraktCommentsApi(
 
     suspend fun unlikeComment(id: Int) = client.delete {
         endPoint("comments", id.toString(), "like")
+    }
+
+    suspend fun getLikes(
+        id: Int,
+        page: Int = 1,
+        limit: Int = 10,
+    ): TraktPage<TraktUserLike> = client.get {
+        endPoint("comments", id.toString(), "likes")
+        parameterPage(page)
+        parameterLimit(limit)
+    }.bodyPage()
+
+    suspend fun getReactions(
+        id: Int,
+        page: Int = 1,
+        limit: Int = 10,
+        extended: TraktExtended? = null,
+    ): TraktPage<TraktCommentReaction> = client.get {
+        endPoint("comments", id.toString(), "reactions")
+        parameterPage(page)
+        parameterLimit(limit)
+        extended?.let { parameterExtended(it) }
+    }.bodyPage()
+
+    suspend fun getReactionSummary(id: Int): TraktReactionSummary = client.get {
+        endPoint("comments", id.toString(), "reactions", "summary")
+    }.body()
+
+    suspend fun addReaction(
+        id: Int,
+        type: TraktReactionType,
+    ) {
+        client.post {
+            endPoint("comments", id.toString(), "reactions", type.value)
+        }
+    }
+
+    suspend fun removeReaction(
+        id: Int,
+        type: TraktReactionType,
+    ) {
+        client.delete {
+            endPoint("comments", id.toString(), "reactions", type.value)
+        }
+    }
+
+    suspend fun reportComment(
+        id: Int,
+        report: TraktCommentReport,
+    ) {
+        client.post {
+            endPoint("comments", id.toString(), "report")
+            contentType(ContentType.Application.Json)
+            setBody(report)
+        }
     }
 
     suspend fun getTrending(

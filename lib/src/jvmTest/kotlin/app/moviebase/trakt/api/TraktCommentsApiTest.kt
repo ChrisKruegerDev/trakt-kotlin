@@ -1,9 +1,14 @@
 package app.moviebase.trakt.api
 
+import app.moviebase.trakt.core.NO_CONTENT
 import app.moviebase.trakt.core.mockHttpClient
+import app.moviebase.trakt.model.TraktCommentReport
+import app.moviebase.trakt.model.TraktCommentReportReason
 import app.moviebase.trakt.model.TraktMediaType
 import app.moviebase.trakt.model.TraktPostComment
+import app.moviebase.trakt.model.TraktReactionType
 import com.google.common.truth.Truth.assertThat
+import kotlin.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 
@@ -12,6 +17,9 @@ class TraktCommentsApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "comments/1035361/likes?page=1&limit=2" to "recorded/comment_likes.json",
+                    "comments/1035361/reactions?page=1&limit=2" to "recorded/comment_reactions.json",
+                    "comments/1035361/reactions/summary" to "recorded/comment_reaction_summary.json",
                     "comments/1035361" to "comments/comment.json",
                     "comments/1035361/replies" to "comments/replies.json",
                 ),
@@ -77,5 +85,50 @@ class TraktCommentsApiTest {
             assertThat(reply.id).isEqualTo(1047850)
             assertThat(reply.parentId).isEqualTo(1035361)
             assertThat(reply.comment).isEqualTo("yes totally agree with this")
+        }
+
+    @Test
+    fun `it can fetch who liked a comment`() =
+        runTest {
+            val likes = classToTest.getLikes(1035361, limit = 2).items
+
+            assertThat(likes).hasSize(2)
+            assertThat(likes.first().likedAt).isEqualTo(Instant.parse("2026-08-28T00:54:13Z"))
+            assertThat(likes.first().user?.userName).isNotEmpty()
+        }
+
+    @Test
+    fun `it can fetch the reactions to a comment`() =
+        runTest {
+            val reaction = classToTest.getReactions(1035361, limit = 2).items.first()
+            val summary = classToTest.getReactionSummary(1035361)
+
+            assertThat(reaction.reaction?.type).isEqualTo(TraktReactionType.LIKE)
+            assertThat(reaction.user).isNotNull()
+            assertThat(summary.reactionCount).isEqualTo(23)
+            assertThat(summary.distribution[TraktReactionType.LOVE.value]).isEqualTo(3)
+        }
+
+    @Test
+    fun `it adds and removes a reaction`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val comments = TraktCommentsApi(mockHttpClient(mapOf("comments/1/reactions/bravo" to NO_CONTENT), requests))
+
+            comments.addReaction(1, TraktReactionType.BRAVO)
+            comments.removeReaction(1, TraktReactionType.BRAVO)
+
+            assertThat(requests).containsExactly("POST comments/1/reactions/bravo", "DELETE comments/1/reactions/bravo").inOrder()
+        }
+
+    @Test
+    fun `it reports a comment`() =
+        runTest {
+            val requests = mutableListOf<String>()
+            val comments = TraktCommentsApi(mockHttpClient(mapOf("comments/1/report" to NO_CONTENT), requests))
+
+            comments.reportComment(1, TraktCommentReport(TraktCommentReportReason.TOO_SHORT, "one word"))
+
+            assertThat(requests).containsExactly("""POST comments/1/report {"reason":"too_short","message":"one word"}""")
         }
 }

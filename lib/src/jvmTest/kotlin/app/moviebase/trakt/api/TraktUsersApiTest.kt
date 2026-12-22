@@ -1,22 +1,26 @@
 package app.moviebase.trakt.api
 
+import app.moviebase.trakt.TraktWebConfig
 import app.moviebase.trakt.core.NO_CONTENT
 import app.moviebase.trakt.core.mockHttpClient
 import app.moviebase.trakt.model.TraktHiddenSection
 import app.moviebase.trakt.model.TraktMediaType
-import app.moviebase.trakt.TraktWebConfig
+import app.moviebase.trakt.model.TraktReactionType
 import app.moviebase.trakt.model.TraktUserSlug
 import app.moviebase.trakt.model.TraktWatching
 import com.google.common.truth.Truth.assertThat
+import kotlin.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
-import kotlin.time.Instant
 
 class TraktUsersApiTest {
     val client =
         mockHttpClient(
             responses =
                 mapOf(
+                    "users/sean/comments/all/all?page=1&limit=2" to "recorded/user_comments.json",
+                    "users/me/comments/reviews/movies?include_replies=true&page=1&limit=10" to "recorded/user_comments.json",
+                    "users/reactions/comments?page=1&limit=10" to "users/reacted_comments.json",
                     "users/requests" to "users/follow_requests.json",
                     "users/likes?page=1&limit=10" to "users/likes.json",
                     "users/hidden/recommendations?page=1&limit=10" to "users/hidden_items.json",
@@ -343,5 +347,26 @@ class TraktUsersApiTest {
 
             assertThat(page.items).hasSize(1)
             assertThat(page.items.first().movie?.ids?.tmdb).isEqualTo(329865)
+        }
+
+    @Test
+    fun `it can fetch the comments of a user`() =
+        runTest {
+            val comment = classToTest.getComments(TraktUserSlug("sean"), limit = 2).items.first()
+            val reviews = classToTest.getComments(commentType = "reviews", type = TraktMediaType.MOVIE, includeReplies = true)
+
+            assertThat(comment.type).isEqualTo(TraktMediaType.SEASON)
+            assertThat(comment.season?.number).isEqualTo(8)
+            assertThat(comment.comment?.id).isEqualTo(402996)
+            assertThat(reviews.items).hasSize(2)
+        }
+
+    @Test
+    fun `it can fetch the comments the user reacted to`() =
+        runTest {
+            val reacted = classToTest.getReactedComments().items.single()
+
+            assertThat(reacted.reaction?.type).isEqualTo(TraktReactionType.BRAVO)
+            assertThat(reacted.comment?.id).isEqualTo(402996)
         }
 }

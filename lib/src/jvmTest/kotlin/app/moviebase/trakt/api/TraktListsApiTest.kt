@@ -11,6 +11,9 @@ class TraktListsApiTest {
         mockHttpClient(
             responses =
                 mapOf(
+                    "lists/popular/personal?page=1&limit=1" to "recorded/lists_popular_personal.json",
+                    "lists/trending/official?page=1&limit=1" to "recorded/lists_popular_personal.json",
+                    "lists/best-sci-fi-movies/likes?page=1&limit=2" to "recorded/list_likes.json",
                     "lists/trending?page=1&limit=10" to "lists/trending.json",
                     "lists/popular?page=1&limit=10" to "lists/popular.json",
                     "lists/best-sci-fi-movies" to "lists/list.json",
@@ -62,5 +65,21 @@ class TraktListsApiTest {
             assertThat(first.rank).isEqualTo(1)
             assertThat(first.type).isEqualTo(TraktListItemType.MOVIE)
             assertThat(first.movie).isNotNull()
+        }
+
+    @Test
+    fun `it can fetch lists of one type`() =
+        runTest {
+            assertThat(classToTest.getPopular(limit = 1, type = "personal").single().likeCount).isEqualTo(6367)
+            assertThat(classToTest.getTrending(limit = 1, type = "official")).hasSize(1)
+        }
+
+    @Test
+    fun `it can fetch who liked a list`() =
+        runTest {
+            val like = classToTest.getLikes("best-sci-fi-movies", limit = 2).items.first()
+
+            assertThat(like.likedAt).isNotNull()
+            assertThat(like.user?.userName).isNotEmpty()
         }
 }

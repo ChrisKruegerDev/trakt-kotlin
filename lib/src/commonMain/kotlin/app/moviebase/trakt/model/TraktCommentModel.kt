@@ -62,3 +62,45 @@ data class TraktCommentGif(
     @SerialName("url") val url: String? = null,
     @SerialName("slug") val slug: String? = null,
 )
+
+@Serializable
+enum class TraktCommentReportReason {
+    @SerialName("spoilers")
+    SPOILERS,
+
+    @SerialName("language")
+    LANGUAGE,
+
+    @SerialName("abusive")
+    ABUSIVE,
+
+    @SerialName("spam")
+    SPAM,
+
+    @SerialName("bigotry")
+    BIGOTRY,
+
+    @SerialName("political")
+    POLITICAL,
+
+    @SerialName("offtopic")
+    OFFTOPIC,
+
+    @SerialName("support")
+    SUPPORT,
+
+    @SerialName("duplicate")
+    DUPLICATE,
+
+    @SerialName("too_short")
+    TOO_SHORT,
+
+    @SerialName("other")
+    OTHER,
+}
+
+@Serializable
+data class TraktCommentReport(
+    @SerialName("reason") val reason: TraktCommentReportReason,
+    @SerialName("message") val message: String? = null,
+)

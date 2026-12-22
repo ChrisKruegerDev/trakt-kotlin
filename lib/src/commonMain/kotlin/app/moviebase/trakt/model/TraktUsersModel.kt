@@ -281,6 +281,15 @@ data class TraktFollowRequest(
     @SerialName("user") val user: TraktUser,
 )
 
+/**
+ * A user who liked a comment or list.
+ */
+@Serializable
+data class TraktUserLike(
+    @SerialName("liked_at") val likedAt: Instant? = null,
+    @SerialName("user") val user: TraktUser? = null,
+)
+
 @Serializable
 data class TraktLike(
     @SerialName("liked_at") val likedAt: Instant,

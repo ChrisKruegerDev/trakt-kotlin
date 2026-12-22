@@ -1,0 +1,72 @@
+[
+  {
+    "reacted_at": "2026-12-21T17:32:37.000Z",
+    "reaction": {
+      "type": "like",
+      "emoji": "👍"
+    },
+    "user": {
+      "ids": {
+        "slug": "member3",
+        "trakt": 1003
+      },
+      "images": {
+        "avatar": {
+          "full": "https://media.trakt.tv/images/placeholders/full/avatar.png"
+        }
+      },
+      "username": "member3",
+      "private": false,
+      "deleted": false,
+      "joined_at": "2015-07-31T21:04:37.000Z",
+      "location": null,
+      "about": null,
+      "name": "Member 3",
+      "gender": null,
+      "age": null,
+      "vip": false,
+      "vip_ep": false,
+      "vip_veteran_since": null,
+      "vip_veteran_years": null,
+      "vip_veteran_tier": null,
+      "vip_veteran_title": null,
+      "vip_cover_image": null,
+      "director": false
+    }
+  },
+  {
+    "reacted_at": "2026-12-06T08:09:10.000Z",
+    "reaction": {
+      "type": "like",
+      "emoji": "👍"
+    },
+    "user": {
+      "ids": {
+        "slug": "member4",
+        "trakt": 1004
+      },
+      "images": {
+        "avatar": {
+          "full": "https://media.trakt.tv/images/placeholders/full/avatar.png"
+        }
+      },
+      "username": "member4",
+      "private": false,
+      "deleted": false,
+      "joined_at": "2015-09-24T03:00:39.000Z",
+      "location": null,
+      "about": null,
+      "name": "Member 4",
+      "gender": null,
+      "age": null,
+      "vip": false,
+      "vip_ep": false,
+      "vip_veteran_since": null,
+      "vip_veteran_years": null,
+      "vip_veteran_tier": null,
+      "vip_veteran_title": null,
+      "vip_cover_image": null,
+      "director": false
+    }
+  }
+]

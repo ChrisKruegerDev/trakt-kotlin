@@ -1,0 +1,68 @@
+[
+  {
+    "like_count": 6367,
+    "comment_count": 37,
+    "list": {
+      "name": "MARVEL Cinematic Universe",
+      "privacy": "public",
+      "share_link": "",
+      "type": "personal",
+      "display_numbers": true,
+      "allow_comments": true,
+      "sort_by": "rank",
+      "sort_how": "asc",
+      "created_at": "2015-07-16T14:59:57.000Z",
+      "updated_at": "2026-10-20T07:46:07.000Z",
+      "item_count": 215,
+      "total_runtime": 30060,
+      "comment_count": 37,
+      "likes": 6367,
+      "ids": {
+        "slug": "marvel-cinematic-universe",
+        "trakt": 1248149
+      },
+      "images": {
+        "posters": [
+          "media.trakt.tv/movies/1155/medium/poster.webp",
+          "media.trakt.tv/movies/1157/medium/poster.webp",
+          "media.trakt.tv/movies/1170/medium/poster.webp",
+          "media.trakt.tv/movies/5355/medium/poster.webp",
+          "media.trakt.tv/movies/5408/medium/poster.webp",
+          "media.trakt.tv/movies/14701/medium/poster.webp",
+          "media.trakt.tv/movies/50134/medium/poster.webp",
+          "media.trakt.tv/movies/56188/medium/poster.webp",
+          "media.trakt.tv/movies/56358/medium/poster.webp",
+          "media.trakt.tv/movies/56529/medium/poster.webp"
+        ]
+      },
+      "user": {
+        "ids": {
+          "slug": "member9",
+          "trakt": 1009
+        },
+        "images": {
+          "avatar": {
+            "full": "https://media.trakt.tv/images/placeholders/full/avatar.png"
+          }
+        },
+        "username": "member9",
+        "private": false,
+        "deleted": false,
+        "joined_at": "2015-02-11T08:50:52.000Z",
+        "location": null,
+        "about": null,
+        "name": "Member 9",
+        "gender": null,
+        "age": null,
+        "vip": false,
+        "vip_ep": true,
+        "vip_veteran_since": null,
+        "vip_veteran_years": null,
+        "vip_veteran_tier": null,
+        "vip_veteran_title": null,
+        "vip_cover_image": null,
+        "director": false
+      }
+    }
+  }
+]

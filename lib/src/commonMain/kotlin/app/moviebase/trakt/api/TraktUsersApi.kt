@@ -11,6 +11,7 @@ import app.moviebase.trakt.core.parameterLimit
 import app.moviebase.trakt.core.parameterPage
 import app.moviebase.trakt.core.parameterStartAt
 import app.moviebase.trakt.model.TraktCollectionItem
+import app.moviebase.trakt.model.TraktCommentItem
 import app.moviebase.trakt.model.TraktFavoriteItem
 import app.moviebase.trakt.model.TraktFollowRequest
 import app.moviebase.trakt.model.TraktFollowResponse
@@ -21,7 +22,9 @@ import app.moviebase.trakt.model.TraktLike
 import app.moviebase.trakt.model.TraktList
 import app.moviebase.trakt.model.TraktListMediaType
 import app.moviebase.trakt.model.TraktMediaType
+import app.moviebase.trakt.model.TraktNoteItem
 import app.moviebase.trakt.model.TraktRatedItem
+import app.moviebase.trakt.model.TraktReactedComment
 import app.moviebase.trakt.model.TraktReorderRequest
 import app.moviebase.trakt.model.TraktReorderResponse
 import app.moviebase.trakt.model.TraktSyncItems
@@ -32,9 +35,9 @@ import app.moviebase.trakt.model.TraktUserSettings
 import app.moviebase.trakt.model.TraktUserSlug
 import app.moviebase.trakt.model.TraktUserStats
 import app.moviebase.trakt.model.TraktWatchedItem
-import app.moviebase.trakt.model.TraktNoteItem
 import app.moviebase.trakt.model.TraktWatching
 import app.moviebase.trakt.model.TraktWatchlistItem
+import app.moviebase.trakt.model.pathSegment
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
@@ -397,6 +400,39 @@ class TraktUsersApi(
         } else {
             endPoint("users", "likes")
         }
+        parameterPage(page)
+        parameterLimit(limit)
+    }.bodyPage()
+
+    /**
+     * Comments a user wrote, each with the item it belongs to.
+     *
+     * @param commentType `all`, `reviews` or `shouts`.
+     */
+    suspend fun getComments(
+        userSlug: TraktUserSlug = TraktUserSlug.ME,
+        commentType: String = "all",
+        type: TraktMediaType? = null,
+        includeReplies: Boolean? = null,
+        page: Int = 1,
+        limit: Int = 10,
+        extended: TraktExtended? = null,
+    ): TraktPage<TraktCommentItem> = client.get {
+        endPointUsers(userSlug, "comments", commentType, type?.pathSegment ?: "all")
+        includeReplies?.let { parameter("include_replies", it) }
+        parameterPage(page)
+        parameterLimit(limit)
+        extended?.let { parameterExtended(it) }
+    }.bodyPage()
+
+    /**
+     * Comments the authenticated user reacted to.
+     */
+    suspend fun getReactedComments(
+        page: Int = 1,
+        limit: Int = 10,
+    ): TraktPage<TraktReactedComment> = client.get {
+        endPoint("users", "reactions", "comments")
         parameterPage(page)
         parameterLimit(limit)
     }.bodyPage()
